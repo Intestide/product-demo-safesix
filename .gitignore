@@ -22,3 +22,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Model pack archive and detector runtime
+*.zip
+.impeccable/hook.cache.json
+.impeccable/cache
