@@ -30,6 +30,13 @@
   height: 420svh;
 }
 
+/* The landing stays black. The deck's navy starts with section 3; the hero is
+   smoke on nothing, and its smoke was cut against black. */
+.introduction,
+.introduction .stage {
+  background: #06070A;
+}
+
 /* Type layer: above the smoke (50), below the product (60), so the product
    reads in front of the headline. */
 .hero-copy {

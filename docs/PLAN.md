@@ -65,7 +65,9 @@ not invented):
 - red `#BC202A` — the signal on paper: route, active step, rules, labels
 - yellow `#FFD454` — the signal on navy: highlight outline, roles, active marks
 
-No green, no lime, nothing outside this set except the fire itself. The mask
+No green, no lime, nothing outside this set except the fire itself. The landing
+page stays black (#06070A): the smoke in section 1 was cut against black, and
+the navy begins where the deck's slides begin, with the mask itself. The mask
 itself is the deck's red (#B01F2A enamel, #B3252F moulded polymer, dark-red
 grilles, white silicone seal) in the hero and in the teardown alike — both draw
 it from the same `STUDIO` material table in `src/lib/studioModel.js`.
