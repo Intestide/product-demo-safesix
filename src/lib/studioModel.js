@@ -47,16 +47,19 @@ import { teardownParts } from '@/lib/teardown'
 
 /** Material name in the pack → the sheet's material. */
 export const STUDIO = {
-  '6S red enamel': { color: '#2a323e', metalness: 0.36, roughness: 0.44 },
-  'Red molded polymer': { color: '#313a46', metalness: 0.3, roughness: 0.48 },
-  'Oxide red grille': { color: '#191f27', metalness: 0.34, roughness: 0.46 },
+  /* The mask is red in the team's deck: a glossy red enamel shell, red
+     moulded polymer for the frame and gunmetal-red for the grilles. Keep the
+     three reds in the deck's own hue (#BC202A) with different finishes. */
+  '6S red enamel': { color: '#B01F2A', metalness: 0.36, roughness: 0.32 },
+  'Red molded polymer': { color: '#B3252F', metalness: 0.3, roughness: 0.5 },
+  'Oxide red grille': { color: '#5E1218', metalness: 0.34, roughness: 0.46 },
 
   'Dark graphite faceplate': { color: '#101C35', metalness: 0.3, roughness: 0.5 },
   'Matte graphite': { color: '#232a33', metalness: 0.28, roughness: 0.52 },
   'Smoked graphite inserts': { color: '#1a2028', metalness: 0.3, roughness: 0.5 },
 
   'Charcoal silicone': { color: '#20262e', metalness: 0.04, roughness: 0.95 },
-  'Soft silicone seal': { color: '#2b333d', metalness: 0.04, roughness: 0.9 },
+  'Soft silicone seal': { color: '#D9DAD6', metalness: 0.04, roughness: 0.9 },
   'Woven graphite elastic': { color: '#1a2028', metalness: 0.02, roughness: 0.97 },
 
   'Satin metal and battery foil': { color: '#98a5b4', metalness: 0.62, roughness: 0.3 },
