@@ -1,7 +1,8 @@
-import { useMemo } from 'react'
+import { useEffect, useMemo } from 'react'
 import { useGLTF } from '@react-three/drei'
 import { prepareStudioModel } from '@/lib/studioModel'
 import { SHOWCASE_URL } from '@/lib/assets'
+import { markModelReady } from '@/lib/modelStatus'
 
 /**
  * The product in the hero: the same assembly the teardown opens, held shut.
@@ -24,6 +25,11 @@ export default function ProductModel() {
     () => prepareStudioModel(scene.clone(true), animations),
     [scene, animations],
   )
+
+  // The pack has arrived; the page can stop saying it is loading.
+  useEffect(() => {
+    markModelReady()
+  }, [])
 
   /* Centre the assembled mask on the group's origin: the pack's origin is not
      the shell's centre. */

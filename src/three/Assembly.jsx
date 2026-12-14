@@ -75,6 +75,7 @@ function Teardown() {
 
   useEffect(() => {
     if (import.meta.env.DEV) window.__teardown = model
+    markModelReady()
   }, [model])
 
   const tilt = useRef(null)
