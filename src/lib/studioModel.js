@@ -87,6 +87,11 @@ export const PART_OVERRIDE = {
 /** The pack ships accessories with the mask; they belong in their own section. */
 export const HIDDEN_CATEGORIES = new Set(['Accessories'])
 
+/** Parts removed from the exhibit entirely: the warning LEDs are a lime pin
+ *  light that reads as a rendering error on the studio grey, and nothing in
+ *  the section argues for them. */
+const HIDDEN_PARTS = new Set(['warning-led'])
+
 /* The two halves of the frame, split where the mask itself splits: the shell
    and everything riveted to it on one side, the plate the electronics press
    against on the other. */
@@ -110,22 +115,26 @@ export const GROUPS = [
   {
     id: 'body',
     categories: ['Shell and wear'],
-    layout: 'line',
-    /* Ranked front-to-back — the plates really are stacked in depth — but they
-       travel sideways. A plate peeling backwards adds depth to the arrangement,
-       the camera solves a longer distance for it, and the whole stack zooms out
-       the moment the system is opened; a plate sliding out to the side costs
-       width the frame already has. */
-    /* The four plates fan out along one horizontal line, two either side of the
-       mask's centre line. The span is set by their own widths — 134 mm is the
-       widest plate, so anything under ~140 mm of pitch and they are stacked on
-       each other again, which is exactly what "a lot of geometry overlap"
-       meant. */
-    fanSpan: 0.42,
-    fanYaw: 0.24,
-    /* The front half — shell, faceplate, buttons, and the bands and handle
-       riveted to it — is the reference: only the plate behind it peels away. */
-    pinned: FRONT_FRAME,
+    layout: 'deck',
+    /* Five cards, dealt face-up along one line, each turned about 40° so the
+       turned edges make the room for them: the shell with everything riveted to
+       it (`clump`), then the four plates that sit behind it in depth order. A
+       deck is turned side by side, not stacked — which is why the shell takes a
+       seat of its own now instead of holding still while the plates leave. */
+    /* Dealt back to front: the deepest plate first, the shell last. The shell
+       carries the front panel, which protrudes further than any plate — put it
+       mid-row and it thrusts forward over its neighbour; at the end of the deal
+       it points its face at open space. */
+    deck: [
+      { part: 'inner-gasket' },
+      { part: 'face-seal' },
+      { part: 'breathing-liner' },
+      { part: 'support-frame' },
+      { clump: 'frame-front' },
+    ],
+    fanSpan: 0.35,
+    /* Radians — about 40°, inside the 30–60° band a dealt deck reads at. */
+    fanYaw: 0.7,
   },
   {
     id: 'filtration',
@@ -140,16 +149,15 @@ export const GROUPS = [
   {
     id: 'electronics',
     categories: ['Electronics'],
-    layout: 'line',
-    /* Boards climb in depth order but run out to the right: a rack beside the
-       stack, not a tower above it. Upward is the one direction the camera
-       cannot absorb — the arrangement grows taller, the fit pulls back, and
-       everything on screen slides down as the system opens. */
-    /* Sixteen boards on one line: 22 mm of pitch is about the least that keeps
-       a sensor from sitting inside its neighbour, and the yaw separates the
-       ones that are wider than that. */
-    fanSpan: 0.33,
-    fanYaw: 0.2,
+    layout: 'plane',
+    /* Not a row: a schematic' s bench top. The boards keep their own
+       constellation, opened out on one flat plane, and the set is relaxed until
+       no two footprints overlap — so it reads as modules laid out on a table
+       rather than a queue. */
+    fanSpreadX: 3.2,
+    fanSpreadY: 0.85,
+    fanGap: 0.005,
+    fanYaw: 0.16,
   },
 ]
 
@@ -184,7 +192,7 @@ const yawQuat = new THREE.Quaternion()
  *  line of constant weight around the silhouette, not a coat of paint over the
  *  material. Full-weight accent, because this is the one live object. */
 const OUTLINE_COLOR = '#c9f31d'
-const OUTLINE_WIDTH = 0.008
+const OUTLINE_WIDTH = 0.003
 
 const OUTLINE_VERTEX = /* glsl */ `
   uniform float uWidth;
@@ -327,52 +335,29 @@ const visibleBox = (object) => {
 }
 
 /**
- * Give each part a direction and a distance to travel when its system opens.
+ * Give each part a seat for when its system is activated.
  *
- * `line` — the system's parts are ranked along one direction and stepped
- * evenly, so it comes apart the way it was built: a straight line, parts on the
- * same station moving together.
+ * Three layouts, one idea each:
  *
  * `side` — the two cartridges are separate bodies in one system: each layer
  * slides out of its own side (`±X`), ranked from the inside out, so the pair
  * opens symmetrically. This is the lens-barrel motion, twice.
+ *
+ * `deck` — the frame is a stack of five sheets (the shell with everything
+ * riveted to it, then the four plates behind it). Activating it deals them
+ * face-up along one line, each turned ~40° about the vertical axis: the turned
+ * edge is what makes the room, the way a hand of cards sits side by side only
+ * because each one is angled.
+ *
+ * `plane` — the electronics keep their own constellation, opened out on one
+ * flat plane, then relaxed until no two footprints overlap: modules laid out on
+ * a bench rather than a queue.
  */
-function layOut(group, entries) {
+function layOut(group, entries, restOf) {
   const step = group.step ?? STEP
 
-  /**
-   * The line fan: every part gets a seat on one horizontal line, symmetric about
-   * the set's own centre, and turns a little toward the side it went to.
-   *
-   * A line, not a curve: the old fan offset every part sideways from wherever
-   * it happened to sit, so its own height and depth survived and the row came
-   * out as a stagger. Here the seat is a position, not a nudge — y and z are the
-   * set's centre, so the row is dead level, and the rotation is a yaw toward
-   * the outside so each part shows its face instead of its edge.
-   */
-  const seat = (moving) => {
-    const ordered = [...moving].sort(
-      (a, b) =>
-        a.centre.x - b.centre.x || a.centre.z - b.centre.z || a.centre.y - b.centre.y,
-    )
-    const n = ordered.length
-    const centre = new THREE.Vector3()
-    for (const entry of ordered) centre.add(entry.centre)
-    if (n) centre.multiplyScalar(1 / n)
-
-    const span = group.fanSpan ?? 0
-    const pitch = n > 1 ? span / (n - 1) : 0
-    const half = span / 2 || 1
-
-    ordered.forEach((entry, index) => {
-      const offset = (index - (n - 1) / 2) * pitch
-      entry.target = new THREE.Vector3(centre.x + offset, centre.y, centre.z)
-      entry.seatCentre = centre.clone()
-      entry.yaw = (offset / half) * (group.fanYaw ?? 0)
-    })
-  }
-
   if (group.layout === 'side') {
+    if (entries.length === 0) return
     const axis = new THREE.Vector3(...(group.direction ?? [0, 0, 1]))
     if (axis.lengthSq() === 0) axis.set(0, 0, 1)
     for (const sign of [-1, 1]) {
@@ -387,13 +372,170 @@ function layOut(group, entries) {
       ordered.forEach((entry, index) => {
         entry.distance = index * step
         entry.spin = index * (group.fanSpin ?? 0) * sign
+        entry.seat = entry.centre
+          .clone()
+          .addScaledVector(entry.dir, entry.distance)
+          .add(restOf(entry.clump))
+        entry.seatOrigin = null
       })
     }
     return
   }
 
-  const pinned = (entry) => group.pinned?.includes(entry.id)
-  seat(entries.filter((entry) => !pinned(entry)))
+  if (group.layout === 'deck') {
+    const units = group.deck.map((spec) => {
+      const members = entries.filter((entry) =>
+        spec.clump ? entry.clump === spec.clump : entry.id === spec.part,
+      )
+      const centre = new THREE.Vector3()
+      for (const entry of members) centre.add(entry.centre)
+      return { members, centre: centre.multiplyScalar(1 / Math.max(1, members.length)) }
+    })
+    if (units.length === 0) return
+
+    /* Dealt deepest-first: the shell (with its forward front panel) is the last
+       card, so nothing sits in front of it. */
+    units.sort((a, b) => a.centre.z - b.centre.z)
+
+    const line = new THREE.Vector3()
+    for (const unit of units) line.add(unit.centre)
+    line.multiplyScalar(1 / units.length)
+
+    const n = units.length
+    const pitch = n > 1 ? (group.fanSpan ?? 0) / (n - 1) : 0
+    const yaw = group.fanYaw ?? 0
+    const turn = new THREE.Quaternion().setFromAxisAngle(UP_AXIS, yaw)
+    const arm = new THREE.Vector3()
+
+    const corner = new THREE.Vector3()
+
+    units.forEach((unit, index) => {
+      const x = line.x + (index - (n - 1) / 2) * pitch
+      const seat = new THREE.Vector3(x, line.y, line.z)
+      for (const entry of unit.members) {
+        /* A clump is one sheet: its parts turn together about the sheet's own
+           centre, so the shell keeps its faceplate, buttons, bands and handle
+           exactly as they are riveted. Every part's seat is where its own
+           centre lands after that turn. */
+        arm.copy(entry.centre).sub(unit.centre).applyQuaternion(turn)
+        /* No clump offset here: a deck seat is a point on one common plane of
+           the finished pose, and the shell's clump and the plates' clump sit on
+           opposite sides of it (the frame's shut seam). The offset comes back
+           out in `place()`. */
+        entry.seat = seat.clone().add(arm)
+        entry.seatOrigin = line.clone()
+        entry.yaw = yaw
+      }
+
+      /* Where the card actually lands on screen: the seat of its own centre
+         understates it, because a card is wide and the shell also has a
+         faceplate that stands forward of it. Measure the turned box, so the row
+         can be centred on what it looks like rather than on its pivot points. */
+      let minX = Infinity
+      let maxX = -Infinity
+      for (const entry of unit.members) {
+        for (let i = 0; i < 8; i++) {
+          corner
+            .set(
+              i & 1 ? entry.boxMax.x : entry.boxMin.x,
+              i & 2 ? entry.boxMax.y : entry.boxMin.y,
+              i & 4 ? entry.boxMax.z : entry.boxMin.z,
+            )
+            .sub(unit.centre)
+            .applyQuaternion(turn)
+            .add(seat)
+          minX = Math.min(minX, corner.x)
+          maxX = Math.max(maxX, corner.x)
+        }
+      }
+      unit.minX = minX
+      unit.maxX = maxX
+    })
+
+    /* Centre the dealt row on its own visual extents. */
+    const rowMin = Math.min(...units.map((unit) => unit.minX))
+    const rowMax = Math.max(...units.map((unit) => unit.maxX))
+    const shift = line.x - (rowMin + rowMax) / 2
+    if (Math.abs(shift) > 1e-6) {
+      for (const unit of units) {
+        for (const entry of unit.members) entry.seat.x += shift
+      }
+    }
+    return
+  }
+
+  /* `plane` — electronics. */
+  if (entries.length === 0) return
+  const centre = new THREE.Vector3()
+  for (const entry of entries) centre.add(entry.centre)
+  centre.multiplyScalar(1 / entries.length)
+
+  const kx = group.fanSpreadX ?? 2.4
+  const ky = group.fanSpreadY ?? 1.8
+  const pts = entries.map((entry) => ({
+    x: centre.x + (entry.centre.x - centre.x) * kx,
+    y: centre.y + (entry.centre.y - centre.y) * ky,
+  }))
+  /* Footprint radius: half the larger side, a little under, so the relaxation
+     seats them close without pretending a disc is a square. */
+  const radii = entries.map(
+    (entry) =>
+      0.5 * Math.max(entry.boxMax.x - entry.boxMin.x, entry.boxMax.y - entry.boxMin.y) * 0.9,
+  )
+  const gap = group.fanGap ?? 0.006
+
+  /* Push overlapping pairs apart until nothing overlaps. Deterministic: the
+     order is the entries' order, so the layout is the same every run. */
+  for (let pass = 0; pass < 80; pass++) {
+    let moved = false
+    for (let i = 0; i < pts.length; i++) {
+      for (let j = i + 1; j < pts.length; j++) {
+        let dx = pts[j].x - pts[i].x
+        let dy = pts[j].y - pts[i].y
+        let d = Math.hypot(dx, dy)
+        const need = radii[i] + radii[j] + gap
+        if (d >= need) continue
+        moved = true
+        if (d < 1e-6) {
+          /* Coincident centres: split them along a fixed direction. */
+          dx = Math.cos(i * 2.4)
+          dy = Math.sin(i * 2.4)
+          d = 1
+        }
+        const push = (need - d) / 2
+        const ux = dx / d
+        const uy = dy / d
+        pts[i].x -= ux * push
+        pts[i].y -= uy * push
+        pts[j].x += ux * push
+        pts[j].y += uy * push
+      }
+    }
+    if (!moved) break
+  }
+
+  /* Re-centre on the set's own centre, so the plane sits where the cluster was. */
+  const mid = { x: 0, y: 0 }
+  for (const p of pts) {
+    mid.x += p.x
+    mid.y += p.y
+  }
+  mid.x /= pts.length
+  mid.y /= pts.length
+
+  const halfX = 0.13
+  entries.forEach((entry, index) => {
+    const p = pts[index]
+    entry.seat = new THREE.Vector3(
+      p.x - mid.x + centre.x,
+      /* A touch below the cluster's own centre: the tier has more room under it
+         than above it, and the topmost board was touching the frame edge. */
+      p.y - mid.y + centre.y - 0.02,
+      centre.z,
+    ).add(restOf(entry.clump))
+    entry.seatOrigin = centre.clone()
+    entry.yaw = Math.max(-1, Math.min(1, (p.x - mid.x) / halfX)) * (group.fanYaw ?? 0)
+  })
 }
 
 const PREPARED = new WeakMap()
@@ -427,7 +569,7 @@ export function prepareStudioModel(scene) {
   /* --- materials and indexing --------------------------------------------- */
   const palette = new Map()
   const meshes = []
-  const meshesByPart = new Map()
+  const meshesByGroup = new Map()
 
   const materialFor = (source, partId) => {
     const key = `${partId}|${source?.name ?? 'unnamed'}`
@@ -457,9 +599,10 @@ export function prepareStudioModel(scene) {
     node.material = Array.isArray(node.material) ? next : next[0]
     node.userData.partId = id
     meshes.push(node)
-    const owned = meshesByPart.get(id)
+    const groupId = groupOfPart(id)
+    const owned = meshesByGroup.get(groupId)
     if (owned) owned.push(node)
-    else meshesByPart.set(id, [node])
+    else meshesByGroup.set(groupId, [node])
   })
 
   /* --- components → systems → clumps -------------------------------------- */
@@ -468,8 +611,9 @@ export function prepareStudioModel(scene) {
     if (child.isMesh || child.name.startsWith('group:')) continue
     if (!teardownParts[child.name]) continue
     const groupId = groupOfPart(child.name)
-    child.visible = Boolean(groupId)
-    if (!groupId) continue
+    const hidden = HIDDEN_PARTS.has(child.name)
+    child.visible = Boolean(groupId) && !hidden
+    if (!groupId || hidden) continue
     const clumpId = clumpOfPart(child.name)
     clumpNodes.get(clumpId).add(child)
     components.push({ id: child.name, object: child, group: groupId, clump: clumpId })
@@ -492,10 +636,29 @@ export function prepareStudioModel(scene) {
       node: clumpNodes.get(clump.id),
       moves: clump.moves,
       entries: members,
+      offset: new THREE.Vector3(),
     })
   }
 
   const clumpById = new Map(clumps.map((clump) => [clump.id, clump]))
+
+  /* Where every clump sits once the explosion has finished. A fan seat is a
+     point in that finished pose — the deck's cards are co-planar there, not in
+     the assembled mask, where the shell's clump is 56 mm ahead of the plates'. */
+  const REST_PHASE = { open: 1, outward: 1, rise: 1, drop: 1, shut: 1 }
+  const restOf = (clumpId) => {
+    const clump = clumpById.get(clumpId)
+    if (!clump.rest) {
+      clump.rest = new THREE.Vector3()
+      for (const [key, vector] of Object.entries(clump.moves)) {
+        const amount = REST_PHASE[key] ?? 0
+        clump.rest.x += vector[0] * amount
+        clump.rest.y += vector[1] * amount
+        clump.rest.z += vector[2] * amount
+      }
+    }
+    return clump.rest
+  }
 
   for (const group of GROUPS) {
     const members = components.filter((c) => c.group === group.id)
@@ -513,17 +676,28 @@ export function prepareStudioModel(scene) {
         dir: new THREE.Vector3(),
         distance: 0,
         spin: 0,
-        target: null,
-        seatCentre: null,
+        seat: null,
+        seatOrigin: null,
         yaw: 0,
+        geoCentre: new THREE.Vector3(),
       }
     })
 
-    layOut(group, entries)
+    /* Where the geometry sits relative to the node's own origin, in the node's
+       frame — the pivot every fan rotation has to turn about. */
+    for (const entry of entries) {
+      entry.geoCentre
+        .copy(entry.centre)
+        .sub(entry.home)
+        .applyQuaternion(entry.homeQuat.clone().invert())
+    }
+
+    layOut(group, entries, restOf)
     groups.push({ id: group.id, node: nodes.get(group.id), entries })
   }
 
   const seatScratch = new THREE.Vector3()
+  const geoScratch = new THREE.Vector3()
 
   /** The explosion offset of one clump for a set of phase amounts (0..1). */
   const offsetFor = (clump, phase, narrow, target) => {
@@ -569,13 +743,14 @@ export function prepareStudioModel(scene) {
     return hull
   }
 
-  /* One part is outlined at a time — the one the reader is on. */
+  /* One system is outlined at a time — the one the reader is on. A system is
+     the unit of selection, so the whole group lights, not one component. */
   let highlighted = null
-  const setHighlight = (id) => {
-    if (id === highlighted) return
-    for (const mesh of meshesByPart.get(highlighted) ?? []) hullFor(mesh).visible = false
-    highlighted = id ?? null
-    for (const mesh of meshesByPart.get(highlighted) ?? []) hullFor(mesh).visible = true
+  const setHighlight = (groupId) => {
+    if (groupId === highlighted) return
+    for (const mesh of meshesByGroup.get(highlighted) ?? []) hullFor(mesh).visible = false
+    highlighted = groupId ?? null
+    for (const mesh of meshesByGroup.get(highlighted) ?? []) hullFor(mesh).visible = true
   }
 
   const prepared = {
@@ -595,35 +770,49 @@ export function prepareStudioModel(scene) {
     place(phase, open, narrow = false) {
       for (const clump of clumps) {
         clump.node.position.copy(offsetFor(clump, phase, narrow, scratch))
+        clump.offset.copy(clump.node.position)
       }
       for (const group of groups) {
         const amount = open.get(group.id) ?? 0
         for (const entry of group.entries) {
-          if (entry.target) {
-            /* The line fan travels from where the part is to its seat, so the
-               row is straight whatever the parts' own heights and depths. */
-            if (narrow) {
-              const cx = entry.seatCentre.x
-              seatScratch.set(
-                cx + (entry.target.x - cx) * NARROW_FAN,
-                entry.target.y,
-                entry.target.z,
-              )
-            } else {
-              seatScratch.copy(entry.target)
+          /* Where the part's own centre currently sits, and where it is going.
+             Everything below is written around the centre, never around the
+             node origin: in this pack a node's origin is the assembly origin and
+             the geometry is offset inside the mesh, so turning a node rotates
+             the part in a wide arc around the whole mask instead of about
+             itself. */
+          /* The seat is a point in the finished, exploded pose; the part lives
+             in its clump, so the seat comes back into the clump's own frame
+             before it is blended with where the part sits assembled. (Blend the
+             two in root space instead and every parked system is pulled down by
+             its clump's offset — the electronics drop a tier the moment the
+             frame is selected.) */
+          seatScratch.copy(entry.centre)
+          if (entry.seat) {
+            seatScratch.copy(entry.seat).sub(restOf(entry.clump))
+            if (narrow && entry.seatOrigin) {
+              const cx = entry.seatOrigin.x - restOf(entry.clump).x
+              seatScratch.x = cx + (seatScratch.x - cx) * NARROW_FAN
             }
-            entry.node.position.lerpVectors(entry.home, seatScratch, amount)
-            yawQuat.setFromAxisAngle(UP_AXIS, entry.yaw * amount)
-            entry.node.quaternion.copy(entry.homeQuat).multiply(yawQuat)
-            continue
+            seatScratch.sub(entry.centre).multiplyScalar(amount).add(entry.centre)
           }
-          entry.node.position.copy(entry.home).addScaledVector(entry.dir, entry.distance * amount)
-          if (entry.spin) {
-            /* The pack authors a rotation on some parts; the fan roll is applied
-               on top of it rather than replacing it. */
-            spinQuat.setFromAxisAngle(ROLL_AXIS, entry.spin * amount)
-            entry.node.quaternion.copy(entry.homeQuat).multiply(spinQuat)
-          }
+
+          /* The pack authors a rotation on some parts; the fan's turn is applied
+             on top of it rather than replacing it. */
+          let turn = null
+          if (entry.yaw) turn = yawQuat.setFromAxisAngle(UP_AXIS, entry.yaw * amount)
+          else if (entry.spin) turn = spinQuat.setFromAxisAngle(ROLL_AXIS, entry.spin * amount)
+          if (turn) entry.node.quaternion.copy(entry.homeQuat).multiply(turn)
+          else entry.node.quaternion.copy(entry.homeQuat)
+
+          /* Put the rotated part so that its centre lands on the seat — in the
+             mask's own space. A seat is a root-space point, and the part lives
+             in its clump, which is displaced by the explosion (the shell's
+             clump sits 28 mm forward of the plates' once the frame has shut);
+             without taking that back out, the cards would sit on planes 56 mm
+             apart even though their seats are co-planar. */
+          geoScratch.copy(entry.geoCentre).applyQuaternion(entry.node.quaternion)
+          entry.node.position.copy(seatScratch).sub(geoScratch)
         }
       }
     },
@@ -637,11 +826,11 @@ export function prepareStudioModel(scene) {
         for (const entry of group.entries) {
           offsetFor(clumpById.get(entry.clump), phase, narrow, scratch)
           const d = entry.distance * amount
-          const travel = entry.target
+          const travel = entry.seat
             ? {
-                x: (entry.target.x - entry.home.x) * amount,
-                y: (entry.target.y - entry.home.y) * amount,
-                z: (entry.target.z - entry.home.z) * amount,
+                x: (entry.seat.x - entry.centre.x) * amount,
+                y: (entry.seat.y - entry.centre.y) * amount,
+                z: (entry.seat.z - entry.centre.z) * amount,
               }
             : { x: entry.dir.x * d, y: entry.dir.y * d, z: entry.dir.z * d }
           const dx = scratch.x + travel.x

@@ -3,8 +3,6 @@ import SceneBoundary from '@/components/SceneBoundary.jsx'
 import ShowcaseScene from '@/three/ShowcaseScene.jsx'
 import { ScrollDirector } from '@/lib/scrollDirector'
 import { applyShowcaseProgress, showcasePointer, showcaseState } from '@/lib/showcase'
-import { teardownParts } from '@/lib/teardown'
-import { groupOfPart } from '@/lib/studioModel'
 import { showcaseCopy } from '@/content'
 
 /** Two decimals is all a custom property needs. */
@@ -19,14 +17,12 @@ const round = (n) => Math.round(n * 100) / 100
  * time, so the paper is not a curtain that reveals a picture — it is the drawing
  * the object is lying on, taken away as the object comes apart.
  *
- * Activation is one state with three readings: pointing at a part lights it,
- * opens its system's layers, and puts that part's record on the table. All
- * three stay when the pointer moves off — until another part is pointed at, or
- * the reader clicks the empty stage. It has to latch: a panel that closed on
- * pointer-leave could not be read, because every word would sit under the
- * pointer that opened it. The scene freezes its own hover while a fan is still
- * moving, so the parts travelling out from under the cursor cannot re-pick and
- * flip the activation mid-animation.
+ * The unit of selection is a **system**, not a component: pointing at any part
+ * lights that whole system, opens its layers and puts the system's record on the
+ * table. All three stay when the pointer moves off — until another system is
+ * pointed at, the empty stage is clicked, or the reader scrolls back up. It has
+ * to latch: a panel that closed on pointer-leave could not be read, every word
+ * would sit under the pointer that opened it.
  */
 export default function Showcase() {
   const sectionRef = useRef(null)
@@ -37,16 +33,9 @@ export default function Showcase() {
   const [mounted, setMounted] = useState(false)
   const [active, setActive] = useState(false)
 
-  /* The latched part. React state, because it renders the panel. */
-  const [activeId, setActiveId] = useState(null)
-
-  const part = activeId ? teardownParts[activeId] ?? null : null
-  const groupId = part ? groupOfPart(activeId) : null
-  const group = groupId ? showcaseCopy.groups[groupId] ?? null : null
-  /* The pack's category is the finer address — which cartridge, which kind of
-     part — but it repeats the system's own name for filtration, so the side is
-     spelled out instead: "Filtration · Right cartridge". */
-  const where = part ? part.category.replace(/\s*filtration$/i, ' cartridge') : null
+  /* The latched system. React state, because it renders the panel. */
+  const [openId, setOpenId] = useState(null)
+  const open = openId ? showcaseCopy.groups[openId] ?? null : null
 
   useEffect(() => {
     const section = sectionRef.current
@@ -82,8 +71,7 @@ export default function Showcase() {
      stage — or scrolling back up. */
   const clear = useCallback(() => {
     showcaseState.selected = null
-    showcaseState.activePart = null
-    setActiveId(null)
+    setOpenId(null)
   }, [])
 
   /* Scroll progress → the sheet's lift and the explosion. Scrolling back up
@@ -116,35 +104,26 @@ export default function Showcase() {
     return () => director.destroy()
   }, [handleProgress])
 
-  /* The latch. The 3D loop writes the part under the pointer every frame; this
-     loop only reacts when that id *changes*, so a hover survives the pointer
-     leaving the part, and the panel is never re-rendered sixty times a second.
-     Hovering a part never moves the geometry, so the id under the pointer is
-     stable — the diagram cannot flicker itself. */
+  /* The latch. The 3D loop writes the system under the pointer every frame;
+     this loop only reacts when that id *changes*, so a hover survives the
+     pointer leaving the part, and the panel never re-renders sixty times a
+     second. */
   useEffect(() => {
     const stage = stageRef.current
     if (!active || !stage) return undefined
     let raf = 0
     let lastHover = null
-    let lastPart = null
     const loop = () => {
       const hovered = showcaseState.hover
       if (hovered !== lastHover) {
         lastHover = hovered
         stage.classList.toggle('is-pick', Boolean(hovered))
-      }
-      const partId = showcaseState.hoverPart
-      if (partId && partId !== lastPart) {
-        lastPart = partId
-        /* Pointing at a part *is* activating it: the system opens to its fan,
-           the part lights up and its record arrives. One gesture, three
-           readings of the same state — a cursor that only changed the text
-           left the reader guessing which of the two a click would do. */
-        showcaseState.selected = groupOfPart(partId)
-        showcaseState.activePart = partId
-        setActiveId(partId)
-      } else if (!partId) {
-        lastPart = null
+        if (hovered) {
+          /* Pointing at a part is activating its system: the layers open and
+             the system's record arrives. */
+          showcaseState.selected = hovered
+          setOpenId(hovered)
+        }
       }
       raf = requestAnimationFrame(loop)
     }
@@ -155,15 +134,15 @@ export default function Showcase() {
     }
   }, [active])
 
-  /* Escape and a blank click both let go of the diagram. */
+  /* Escape lets go of the diagram. */
   useEffect(() => {
-    if (!activeId) return undefined
+    if (!openId) return undefined
     const onKey = (event) => {
       if (event.key === 'Escape') clear()
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [clear, activeId])
+  }, [clear, openId])
 
   /* The stage is the pick surface: the canvas itself is pointer-transparent, so
    *  moving, leaving and clicking all land here. */
@@ -180,12 +159,11 @@ export default function Showcase() {
     showcasePointer.inside = false
   }, [])
 
-  /* A click reads the part under the pointer and toggles that system's layers.
-     A tap has no hover, so the click places the pointer and asks the 3D loop for
-     one pick — the same path, with a frame of delay. */
+  /* A click reads what is under the pointer: a part activates its system, empty
+     stage lets go. A tap has no hover, so the click places the pointer and asks
+     the 3D loop for one pick — the same path, a frame later. */
   const handleClick = useCallback(
     (event) => {
-      // A click on the panel itself is the panel's business.
       if (event.target.closest?.('.part-panel')) return
 
       const stage = stageRef.current
@@ -202,14 +180,13 @@ export default function Showcase() {
 
       requestAnimationFrame(() => {
         requestAnimationFrame(() => {
-          const partId = showcaseState.hoverPart
-          if (!partId) {
+          const id = showcaseState.hover
+          if (!id) {
             clear()
             return
           }
-          showcaseState.selected = groupOfPart(partId)
-          showcaseState.activePart = partId
-          setActiveId(partId)
+          showcaseState.selected = id
+          setOpenId(id)
         })
       })
     },
@@ -220,7 +197,7 @@ export default function Showcase() {
     <section ref={sectionRef} className="showcase scene">
       <div
         ref={stageRef}
-        className={`showcase__stage${part ? ' is-open' : ''}`}
+        className={`showcase__stage${open ? ' is-open' : ''}`}
         onPointerMove={handlePointerMove}
         onPointerLeave={handlePointerLeave}
         onClick={handleClick}
@@ -253,51 +230,47 @@ export default function Showcase() {
           <h2 className="showcase__title">{showcaseCopy.title}</h2>
           <p className="showcase__lead">{showcaseCopy.lead}</p>
           <ul className="showcase__index">
-            {Object.entries(showcaseCopy.groups).map(([id, entry]) => (
-              <li key={id} data-state={groupId === id ? 'open' : groupId ? 'idle' : 'on'}>
-                <span>{entry.index}</span>
-                {entry.label}
+            {Object.entries(showcaseCopy.groups).map(([id, group]) => (
+              <li key={id} data-state={openId === id ? 'open' : openId ? 'idle' : 'on'}>
+                <span>{group.index}</span>
+                {group.label}
               </li>
             ))}
           </ul>
         </header>
 
-        <p className="showcase__hint" data-state={part ? 'hidden' : 'on'}>
+        <p className="showcase__hint" data-state={open ? 'hidden' : 'on'}>
           <span className="showcase__hint-dot" />
           {showcaseCopy.hint}
         </p>
 
         <aside
-          className={`part-panel${part ? ' is-open' : ''}`}
-          aria-hidden={part ? 'false' : 'true'}
+          className={`part-panel${open ? ' is-open' : ''}`}
+          aria-hidden={open ? 'false' : 'true'}
           aria-live="polite"
         >
-          {part && group && (
-            <div className="part-panel__inner" key={activeId}>
+          {open && (
+            <div className="part-panel__inner" key={openId}>
               <header className="part-panel__head">
                 <span className="part-panel__cat">
-                  {group.index} — {showcaseCopy.chapter.title}
+                  {open.index} — {showcaseCopy.chapter.title}
                 </span>
                 <button className="part-panel__close" type="button" onClick={clear}>
                   Close
                 </button>
               </header>
 
-              <p className="part-panel__sys">
-                {group.label}
-                {where && where !== group.label ? ` · ${where}` : ''}
-              </p>
-              <h3 className="part-panel__name">{part.label}</h3>
-              <p className="part-panel__role">{part.description}</p>
+              <h3 className="part-panel__name">{open.label}</h3>
+              <p className="part-panel__role">{open.body}</p>
 
               <dl className="part-panel__meta">
                 <div>
-                  <dt>Evidence</dt>
-                  <dd>{part.evidence}</dd>
+                  <dt>Parts</dt>
+                  <dd>{open.parts}</dd>
                 </div>
                 <div>
-                  <dt>Source</dt>
-                  <dd>{part.source}</dd>
+                  <dt>Evidence</dt>
+                  <dd>{open.evidence}</dd>
                 </div>
               </dl>
             </div>

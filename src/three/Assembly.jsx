@@ -116,7 +116,7 @@ function Teardown() {
       if (Math.abs(target - next) > 0.02) settling = true
     }
     model.place(phase, open.current, narrow)
-    model.setHighlight(showcaseState.activePart)
+    model.setHighlight(showcaseState.selected)
 
     /* The turn: three-quarter → facing the reader, finished before the first
        clump leaves. `turn` is scroll, so scrolling back turns it back. */

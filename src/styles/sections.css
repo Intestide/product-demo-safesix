@@ -1037,18 +1037,6 @@ html.is-room .cursor-follower {
   }
 }
 
-/* The context line: which system the part belongs to, and which category the
-   pack files it under. Above the name, because the name is the answer and the
-   system is the address. */
-.part-panel__sys {
-  margin-top: 0.85rem;
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #8f98a3;
-}
-
 .part-panel__name {
   margin-top: 0.3rem;
   font-size: clamp(1.25rem, 1.8vw, 1.6rem);

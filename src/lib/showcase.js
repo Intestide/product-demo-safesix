@@ -73,12 +73,8 @@ export const showcaseState = {
   turn: 0,
   /** The system under the pointer (an id), or null. Written by the 3D loop. */
   hover: null,
-  /** The part under the pointer (a part id), or null. Written by the 3D loop;
-   *  the section latches it into the panel. */
+  /** The part under the pointer (a part id), or null. Written by the 3D loop. */
   hoverPart: null,
-  /** The part that is activated — lit, fanned out with its system, and the
-   *  record on the table. Latched by the section, not by the pointer. */
-  activePart: null,
   /** The system whose own layers are open, or null. */
   selected: null,
   /** Set by a click when no hover exists (a tap): one pick at the pointer. */

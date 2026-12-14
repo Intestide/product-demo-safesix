@@ -379,16 +379,19 @@ at all. `studioModel.js` computes the layout instead, from five movable clumps:
   makes the camera solve a longer distance and the whole stack zooms and slides
   while the reader is looking at it, so the fit is solved from the shut
   arrangement and the fans stay inside it;
-- **a fan is a line** — activation gives every part a seat on one horizontal
-  line through the set's centre, half either side, pitched by the widest part in
-  the set, and yaws each one toward the side it went to. No drift, no curve, no
-  two parts sharing a seat;
+- **a fan is a seat** — the frame is dealt like a deck (five cards on one line,
+  each turned ~40° so the turned edges make the room), the internals lie on one
+  flat plane relaxed until no two footprints overlap, and the cartridges keep
+  their mirrored side-by-side fan;
+- **selection is by system** — pointing at a part lights its whole system, opens
+  its layers and shows that system's record (the warning LEDs are removed from
+  the model);
 - **the active part is outlined** with an inverted hull — its own geometry from
   the back, pushed out along the normals — a solid lime line, not a tint;
 - **the same gesture lights, opens and explains.** Pointing at a part lights it,
   opens its system and puts that part's record in the panel (label, category,
-  evidence, source); all three stay when the pointer moves off, until another
-  part is pointed at, the empty stage is clicked, or the reader scrolls back up.
+  record); all three stay when the pointer moves off, until another system is
+  pointed at, the empty stage is clicked, or the reader scrolls back up.
   The scene freezes its hover while a fan travels, so the parts cannot re-pick
   themselves mid-animation.
 

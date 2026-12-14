@@ -199,15 +199,35 @@ scroll and nothing else. The fans are sized to stay inside that frame and they
 run sideways — the one direction a stack that is already tight on height can give
 away without the fit changing.
 
-**A fan is a line, not a drift.** Offsetting every part sideways from wherever
+**A fan is a seat, not a nudge.** Offsetting every part sideways from wherever
 it happened to sit carried its own height and depth into the result, so the row
-came out as a curve and the parts stacked on each other. Activation instead
-gives each part a *seat*: one horizontal line through the set's own centre, half
-of them either side of it, evenly pitched by the widest part in the set (140 mm
-across the four plates, 22 mm across the sixteen boards). Each part yaws a few
-degrees toward the side it travelled to, so it shows its face rather than its
-edge — never up or down. The two cartridges keep the side-by-side fan that
-already read, only tighter.
+came out as a curve and the parts stacked on each other. Each system now gets
+the layout its own shape asks for:
+
+- **the frame is dealt like a deck.** Five cards, back to front — the inner
+  gasket, the face seal, the breathing liner, the support frame, and the shell
+  last — are laid face-up along one line, each turned 40° about the vertical
+  axis. The shell is the last card because it carries the front panel, which
+  protrudes further than any plate: mid-row it thrusts forward over its
+  neighbour, at the end of the deal it faces open space. The turned edge is what makes the
+  room between them; a stack of cards sits side by side only because each one is
+  angled. The shell takes a seat of its own here: it used to hold still while
+  the plates left, which read as three cards moving and one stuck in place.
+  Each card turns about its own centre, not its node origin — in this pack a
+  node's origin is the assembly origin, so turning the node swings the geometry
+  in a wide arc, which is what put one card in the wrong place with fragments
+  left floating. The dealt row is centred on its measured, turned extents
+  rather than on its pivot points, so the shell's forward faceplate cannot push
+  the row off the frame;
+- **the internals lie on a flat plane.** The boards keep their own
+  constellation, opened out on one plane, then relaxed until no two footprints
+  overlap — modules on a bench, not a queue;
+- **the cartridges** keep the mirrored side-by-side fan that already read.
+
+**Selection is by system.** A reader points at a part, and the whole system it
+belongs to lights, opens and puts *its* record on the table — the component
+inventory is not the story yet. The two cartridges keep the side-by-side fan
+that already read, only tighter.
 
 **The active part is outlined, not tinted.** An inverted hull — the part's own
 geometry drawn from its back faces, pushed out along its normals in view space —

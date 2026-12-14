@@ -122,10 +122,10 @@ export const showcaseCopy = {
     electronics: {
       index: '03',
       label: 'Sensing and alerts',
-      parts: '16 parts — main board, radio, three sensors, power, charging, lights, audio',
+      parts: '15 parts — main board, radio, three sensors, power, charging, audio',
       evidence: 'ESP32 DevKitC reference: sourced CAD (CC0) · sensors: vendor-referenced · remainder: illustrative',
       body:
-        'An ESP32 DevKitC with a WROOM radio module, an ENS160 air-quality sensor, an AHT21 for temperature and humidity and a MAX30105 optical sensor, on a sensor daughterboard beside the power board and a 1,000 mAh pack that charges by coil. A headlamp, a locator and WS2812B warning lights answer the alarm. Firmware configures all of it and 49 independently reviewed software tests pass — that establishes software behaviour, not sensing accuracy in smoke.',
+        'An ESP32 DevKitC with a WROOM radio module, an ENS160 air-quality sensor, an AHT21 for temperature and humidity and a MAX30105 optical sensor, on a sensor daughterboard beside the power board and a 1,000 mAh pack that charges by coil. A headlamp and a laser locator answer the alarm. Firmware configures all of it and 49 independently reviewed software tests pass — that establishes software behaviour, not sensing accuracy in smoke.',
     },
   },
 }
