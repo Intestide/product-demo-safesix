@@ -1321,3 +1321,566 @@ html.is-room .cursor-follower {
     display: none;
   }
 }
+
+
+/* Sections 05–08: the sheet ------------------------------------------------
+   One document under two grounds. Every section shares the atoms above —
+   mono eyebrow, display title, one-sentence lead, hairlines, one accent — and
+   each brings a single instrument of its own. `Sheet` flips one class
+   (`is-in`) when a third of the section is on screen; everything animated in
+   here hangs off that. */
+
+.sheet {
+  position: relative;
+  height: auto;
+  min-height: 100svh;
+  overflow: visible;
+  background: var(--sheet-bg);
+  color: var(--sheet-ink);
+}
+
+.sheet--paper {
+  --sheet-bg: #f8f6f1;
+  --sheet-ink: #14161a;
+  --sheet-dim: rgba(20, 22, 26, 0.6);
+  --sheet-line: rgba(20, 22, 26, 0.12);
+  --sheet-rule: rgba(20, 22, 26, 0.55);
+  --sheet-accent: #6f8c0f;
+}
+
+.sheet--night {
+  --sheet-bg: #08090b;
+  --sheet-ink: #eef1f4;
+  --sheet-dim: rgba(238, 241, 244, 0.56);
+  --sheet-line: rgba(255, 255, 255, 0.1);
+  --sheet-rule: rgba(255, 255, 255, 0.5);
+  --sheet-accent: #c9f31d;
+}
+
+.sheet--paper .eyebrow {
+  color: var(--sheet-dim);
+}
+
+.sheet__stage {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  min-height: 100svh;
+  padding: clamp(5.5rem, 13svh, 10rem) var(--gutter) clamp(6rem, 15svh, 11rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.sheet__head {
+  max-width: 44rem;
+}
+
+.sheet__title {
+  margin: 0.5rem 0 1.1rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 6vw, 5.2rem);
+  font-weight: 500;
+  line-height: 0.96;
+  letter-spacing: -0.03em;
+}
+
+.sheet__lead {
+  margin: 0;
+  max-width: 36ch;
+  font-size: var(--text-lg);
+  line-height: 1.42;
+  color: var(--sheet-dim);
+  text-wrap: pretty;
+}
+
+/* 05 — the cloud: six steps and a route that draws itself. */
+
+.cloud {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: start;
+  margin-top: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.cloud__steps {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--sheet-line);
+}
+
+.cloud__step {
+  display: grid;
+  grid-template-columns: 2.2rem 8.5rem minmax(0, 1fr);
+  gap: 0 1rem;
+  align-items: baseline;
+  padding: 0.95rem 0;
+  border-bottom: 1px solid var(--sheet-line);
+  opacity: 0.22;
+  transform: translateY(6px);
+  transition:
+    opacity 0.5s var(--ease-out-quart) calc(var(--i) * 0.09s),
+    transform 0.5s var(--ease-out-quart) calc(var(--i) * 0.09s);
+}
+
+.sheet.is-in .cloud__step {
+  opacity: 1;
+  transform: none;
+}
+
+.cloud__n {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.16em;
+  color: var(--sheet-dim);
+}
+
+.cloud__name {
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 1.4vw, 1.25rem);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.cloud__text {
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  color: var(--sheet-dim);
+  text-wrap: pretty;
+}
+
+.cloud__figure {
+  margin: 0;
+  padding: 1.25rem 1.25rem 1rem;
+  border: 1px solid var(--sheet-line);
+  position: sticky;
+  top: clamp(1.5rem, 6svh, 4rem);
+}
+
+.cloud__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.cloud__floor {
+  stroke: var(--sheet-line);
+  stroke-width: 1.5;
+}
+
+.cloud__floor-label {
+  fill: var(--sheet-dim);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+}
+
+.cloud__route {
+  fill: none;
+  stroke: var(--sheet-accent);
+  stroke-width: 3;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1.6s var(--ease-out-quart) 0.2s;
+}
+
+.sheet.is-in .cloud__route {
+  stroke-dashoffset: 0;
+}
+
+.cloud__start {
+  fill: var(--sheet-ink);
+  opacity: 0;
+  transition: opacity 0.4s var(--ease-out-quart) 0.15s;
+}
+
+.cloud__end {
+  fill: var(--sheet-accent);
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: opacity 0.4s var(--ease-out-quart) 1.6s;
+}
+
+.sheet.is-in .cloud__start,
+.sheet.is-in .cloud__end {
+  opacity: 1;
+}
+
+.cloud__gate {
+  fill: var(--sheet-ink);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.cloud__quote {
+  margin: 0.9rem 0 0.4rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+  line-height: 1.35;
+  color: var(--sheet-ink);
+  text-wrap: pretty;
+}
+
+.cloud__quote-note {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  color: var(--sheet-dim);
+}
+
+.cloud__facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.5rem, 4vw, 3rem);
+  margin: clamp(2.5rem, 6vw, 4rem) 0 0;
+}
+
+.cloud__fact {
+  display: grid;
+  gap: 0.35rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--sheet-rule);
+}
+
+.cloud__fact-value {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.cloud__fact-label {
+  margin: 0;
+  font-size: var(--text-base);
+}
+
+.cloud__fact-note {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.04em;
+  color: var(--sheet-dim);
+}
+
+/* 06 — evidence: a ruled ledger. */
+
+.ledger {
+  margin: clamp(2.5rem, 6vw, 4rem) 0 0;
+  border-top: 1px solid var(--sheet-rule);
+}
+
+.ledger__row {
+  display: grid;
+  grid-template-columns: minmax(9rem, 14rem) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.4rem 1.5rem;
+  align-items: baseline;
+  padding: clamp(1.1rem, 2.4vh, 1.6rem) 0;
+  border-bottom: 1px solid var(--sheet-line);
+}
+
+.ledger__figure {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.ledger__unit {
+  margin-left: 0.4em;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--sheet-dim);
+}
+
+.ledger__label {
+  margin: 0;
+  font-size: var(--text-base);
+}
+
+.ledger__note {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--sheet-dim);
+  text-wrap: pretty;
+}
+
+.ledger__foot {
+  margin: 1.4rem 0 0;
+  max-width: 52ch;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  line-height: 1.7;
+  letter-spacing: 0.04em;
+  color: var(--sheet-dim);
+}
+
+/* 07 — price: two columns and a table. */
+
+.price {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  margin-top: clamp(2.5rem, 6vw, 4rem);
+}
+
+.price__column {
+  padding-top: 1rem;
+  border-top: 1px solid var(--sheet-rule);
+}
+
+.price__name {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--sheet-dim);
+}
+
+.price__figure {
+  margin: 0.5rem 0 0.9rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 5vw, 4rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.price__lines {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.35rem;
+  font-size: var(--text-sm);
+  line-height: 1.45;
+  color: var(--sheet-dim);
+}
+
+.adoption {
+  margin-top: clamp(2.5rem, 6vw, 4rem);
+  max-width: 44rem;
+}
+
+.adoption__title {
+  margin: 0 0 0.8rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 1.5vw, 1.3rem);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.adoption__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.adoption__table th,
+.adoption__table td {
+  padding: 0.6rem 0.8rem 0.6rem 0;
+  text-align: left;
+  border-bottom: 1px solid var(--sheet-line);
+}
+
+.adoption__table th {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--sheet-dim);
+  border-bottom-color: var(--sheet-rule);
+}
+
+.adoption__table td {
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+}
+
+.adoption__table td:first-child {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--sheet-dim);
+}
+
+.adoption__note {
+  margin: 0.7rem 0 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  color: var(--sheet-dim);
+}
+
+.buyers {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: clamp(2.5rem, 6vw, 4rem);
+}
+
+.buyers__item {
+  display: grid;
+  gap: 0.3rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--sheet-line);
+}
+
+.buyers__name {
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 1.3vw, 1.15rem);
+  font-weight: 500;
+}
+
+.buyers__text {
+  font-size: var(--text-sm);
+  color: var(--sheet-dim);
+}
+
+.buyers__flow {
+  margin: 1.6rem 0 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--sheet-dim);
+}
+
+/* 08 — team and next step. */
+
+.team {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin: clamp(2.5rem, 6vw, 4rem) 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--sheet-rule);
+}
+
+.team__person {
+  display: grid;
+  gap: 0.2rem;
+  padding-top: 0.9rem;
+}
+
+.team__name {
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 1.5vw, 1.3rem);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.team__role {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.16em;
+  color: var(--sheet-accent);
+}
+
+.team__area {
+  font-size: var(--text-sm);
+  color: var(--sheet-dim);
+}
+
+.team__facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin: clamp(2.5rem, 6vw, 4rem) 0 0;
+}
+
+.team__fact {
+  display: grid;
+  gap: 0.3rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--sheet-line);
+}
+
+.team__fact-label {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--sheet-dim);
+}
+
+.team__fact-value {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 1.8vw, 1.45rem);
+  line-height: 1.15;
+}
+
+.team__fact-note {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--sheet-dim);
+}
+
+.team__next {
+  margin: clamp(3rem, 8vw, 5rem) 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.6vw, 2rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.team__sign {
+  margin: 2.5rem 0 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--sheet-line);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--sheet-dim);
+}
+
+/* Small screens: instruments stack, tables keep their columns but lose size. */
+@media (max-width: 900px) {
+  .cloud {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cloud__figure {
+    position: static;
+  }
+
+  .cloud__step {
+    grid-template-columns: 2rem minmax(0, 1fr);
+  }
+
+  .cloud__text {
+    grid-column: 2;
+  }
+
+  .cloud__facts,
+  .price,
+  .team__facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ledger__row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .team {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .buyers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

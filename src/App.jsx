@@ -4,6 +4,10 @@ import SceneBoundary from '@/components/SceneBoundary.jsx'
 import ResearchPanel from '@/components/ResearchPanel.jsx'
 import Showcase from '@/components/Showcase.jsx'
 import Threshold from '@/components/Threshold.jsx'
+import Network from '@/components/Network.jsx'
+import Evidence from '@/components/Evidence.jsx'
+import Price from '@/components/Price.jsx'
+import Team from '@/components/Team.jsx'
 import ProductScene from '@/three/ProductScene.jsx'
 import RoomScene from '@/three/RoomScene.jsx'
 import SmokeScreen from '@/three/SmokeScreen.jsx'
@@ -227,6 +231,11 @@ export default function App() {
         <Showcase />
 
         <Threshold />
+
+        <Network />
+        <Evidence />
+        <Price />
+        <Team />
       </main>
 
       <CursorFollower />
