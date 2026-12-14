@@ -8,6 +8,7 @@ import Network from '@/components/Network.jsx'
 import Evidence from '@/components/Evidence.jsx'
 import Price from '@/components/Price.jsx'
 import Team from '@/components/Team.jsx'
+import LoadingNote from '@/components/LoadingNote.jsx'
 import ProductScene from '@/three/ProductScene.jsx'
 import RoomScene from '@/three/RoomScene.jsx'
 import SmokeScreen from '@/three/SmokeScreen.jsx'
@@ -237,6 +238,8 @@ export default function App() {
         <Price />
         <Team />
       </main>
+
+      <LoadingNote />
 
       <CursorFollower />
     </>

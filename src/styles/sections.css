@@ -2078,3 +2078,25 @@ html.is-room .cursor-follower {
     transform: none;
   }
 }
+
+/* Loading note — the one caption the page shows while the model pack is on the
+   wire. Sits over whatever section is pinned at the time, bottom right. */
+.loading-note {
+  position: fixed;
+  right: var(--gutter);
+  bottom: clamp(1rem, 3svh, 2rem);
+  z-index: 80;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+  opacity: 0;
+  transition: opacity 0.3s var(--ease-out-expo);
+  pointer-events: none;
+}
+
+.loading-note.is-on {
+  opacity: 1;
+}
