@@ -1,0 +1,356 @@
+/* The teardown's component record — derived from the model pack's
+ * components.json (BSS 6S Exploded Web Pack), trimmed to what the
+ * reader is shown: the label, the group it belongs to, what the part
+ * does, and how it is evidenced. Positions and keyframes are dropped;
+ * the authored `Explode` clip carries the motion.
+ *
+ * `evidence` is the provenance the team supplied, verbatim:
+ *   "Original BSS CAD"          — geometry from the Creo STEP assembly
+ *   "Sourced CAD · CC0"         — third-party reference geometry
+ *   "Vendor-referenced reconstruction" — modelled from a datasheet
+ *   "Illustrative reconstruction"      — design visualisation, not hardware
+ * Nothing here may be upgraded to a stronger claim than that.
+ */
+
+export const teardownGroups = [
+  "Shell and wear",
+  "Left filtration",
+  "Right filtration",
+  "Electronics",
+  "Accessories"
+]
+
+export const teardownParts = {
+  'mask-shell': {
+    label: "Outer shell",
+    category: "Shell and wear",
+    description: "The head-and-face enclosure the seal and cartridges seat into.",
+    evidence: "Original BSS CAD",
+    source: "Team BSS CAD · 00-00-01_asm.stp",
+  },
+  'front-panel': {
+    label: "Graphite front panel",
+    category: "Shell and wear",
+    description: "Printed front panel seated in its display position.",
+    evidence: "Original BSS CAD",
+    source: "Team BSS CAD · 00-00-01_asm.stp",
+  },
+  'support-frame': {
+    label: "Inner support frame",
+    category: "Shell and wear",
+    description: "Original rigid supporting frame.",
+    evidence: "Original BSS CAD",
+    source: "Team BSS CAD · 00-00-01_asm.stp",
+  },
+  'inner-gasket': {
+    label: "Inner silicone gasket",
+    category: "Shell and wear",
+    description: "Original inner gasket geometry.",
+    evidence: "Original BSS CAD",
+    source: "Team BSS CAD · 00-00-01_asm.stp",
+  },
+  'breathing-liner': {
+    label: "Breathing liner",
+    category: "Shell and wear",
+    description: "Original internal liner geometry.",
+    evidence: "Original BSS CAD",
+    source: "Team BSS CAD · 00-00-01_asm.stp",
+  },
+  'face-seal': {
+    label: "Face-contact silicone seal",
+    category: "Shell and wear",
+    description: "Original face-contact seal geometry.",
+    evidence: "Original BSS CAD",
+    source: "Team BSS CAD · 00-00-01_asm.stp",
+  },
+  'sos-button': {
+    label: "SOS / networking button",
+    category: "Shell and wear",
+    description: "Original insert. Function follows the original mask diagram, position intended for display.",
+    evidence: "Original BSS CAD",
+    source: "Team BSS CAD · 00-00-01_asm.stp",
+  },
+  'light-button': {
+    label: "Light / locator button",
+    category: "Shell and wear",
+    description: "Original insert shown as the second control.",
+    evidence: "Original BSS CAD",
+    source: "Team BSS CAD · 00-00-01_asm.stp",
+  },
+  'left-filter-housing': {
+    label: "Left Cartridge housing",
+    category: "Left filtration",
+    description: "Original removable cartridge casing.",
+    evidence: "Original BSS CAD",
+    source: "Team BSS CAD · 00-00-01_asm.stp",
+  },
+  'left-filter-rear-retainer': {
+    label: "Left Rear retainer",
+    category: "Left filtration",
+    description: "Mesh support shown as a thin retaining frame.",
+    evidence: "Illustrative reconstruction",
+    source: "Team BSS original 6S business plan · mask breakdown and cost table",
+  },
+  'left-filter-backing-scrim': {
+    label: "Left Backing scrim",
+    category: "Left filtration",
+    description: "Light backing layer for the web cutaway.",
+    evidence: "Illustrative reconstruction",
+    source: "Team BSS original 6S business plan · mask breakdown and cost table",
+  },
+  'left-filter-carbon-media': {
+    label: "Left Activated-carbon fiber layer",
+    category: "Left filtration",
+    description: "A porous woven representation of the carbon media from the product concept.",
+    evidence: "Illustrative reconstruction",
+    source: "Team BSS original 6S business plan · mask breakdown and cost table",
+  },
+  'left-filter-prefilter': {
+    label: "Left Nonwoven tissue prefilter",
+    category: "Left filtration",
+    description: "An illustrative nonwoven dust layer on the intake side.",
+    evidence: "Illustrative reconstruction",
+    source: "Team BSS original 6S business plan · mask breakdown and cost table",
+  },
+  'left-filter-seat-gasket': {
+    label: "Left Cartridge seat gasket",
+    category: "Left filtration",
+    description: "A separate flexible lip shown for exploded display.",
+    evidence: "Illustrative reconstruction",
+    source: "Team BSS original 6S business plan · mask breakdown and cost table",
+  },
+  'left-filter-rim': {
+    label: "Left Cartridge rim",
+    category: "Left filtration",
+    description: "Original exterior rim.",
+    evidence: "Original BSS CAD",
+    source: "Team BSS CAD · 00-00-01_asm.stp",
+  },
+  'left-filter-grille': {
+    label: "Left Perforated intake grille",
+    category: "Left filtration",
+    description: "Original perforated grille.",
+    evidence: "Original BSS CAD",
+    source: "Team BSS CAD · 00-00-01_asm.stp",
+  },
+  'right-filter-housing': {
+    label: "Right Cartridge housing",
+    category: "Right filtration",
+    description: "Original removable cartridge casing.",
+    evidence: "Original BSS CAD",
+    source: "Team BSS CAD · 00-00-01_asm.stp",
+  },
+  'right-filter-rear-retainer': {
+    label: "Right Rear retainer",
+    category: "Right filtration",
+    description: "Mesh support shown as a thin retaining frame.",
+    evidence: "Illustrative reconstruction",
+    source: "Team BSS original 6S business plan · mask breakdown and cost table",
+  },
+  'right-filter-backing-scrim': {
+    label: "Right Backing scrim",
+    category: "Right filtration",
+    description: "Light backing layer for the web cutaway.",
+    evidence: "Illustrative reconstruction",
+    source: "Team BSS original 6S business plan · mask breakdown and cost table",
+  },
+  'right-filter-carbon-media': {
+    label: "Right Activated-carbon fiber layer",
+    category: "Right filtration",
+    description: "A porous woven representation of the carbon media from the product concept.",
+    evidence: "Illustrative reconstruction",
+    source: "Team BSS original 6S business plan · mask breakdown and cost table",
+  },
+  'right-filter-prefilter': {
+    label: "Right Nonwoven tissue prefilter",
+    category: "Right filtration",
+    description: "An illustrative nonwoven dust layer on the intake side.",
+    evidence: "Illustrative reconstruction",
+    source: "Team BSS original 6S business plan · mask breakdown and cost table",
+  },
+  'right-filter-seat-gasket': {
+    label: "Right Cartridge seat gasket",
+    category: "Right filtration",
+    description: "A separate flexible lip shown for exploded display.",
+    evidence: "Illustrative reconstruction",
+    source: "Team BSS original 6S business plan · mask breakdown and cost table",
+  },
+  'right-filter-rim': {
+    label: "Right Cartridge rim",
+    category: "Right filtration",
+    description: "Original exterior rim.",
+    evidence: "Original BSS CAD",
+    source: "Team BSS CAD · 00-00-01_asm.stp",
+  },
+  'right-filter-grille': {
+    label: "Right Perforated intake grille",
+    category: "Right filtration",
+    description: "Original perforated grille.",
+    evidence: "Original BSS CAD",
+    source: "Team BSS CAD · 00-00-01_asm.stp",
+  },
+  'esp32-devkitc': {
+    label: "ESP32 DevKitC V4 reference board",
+    category: "Electronics",
+    description: "Sourced 3D board reference, recolored for the exhibit. Placement inside the mask is illustrative.",
+    evidence: "Sourced CAD · CC0",
+    source: "https://www.innerscene.com/tools/library/3d-parts/esp32-devkitc-v4-layout-1ab70892",
+  },
+  'esp32-wroom': {
+    label: "ESP32 WROOM radio module",
+    category: "Electronics",
+    description: "Radio module separated from the same sourced DevKitC reference to show how it sits on the board.",
+    evidence: "Sourced CAD · CC0",
+    source: "https://www.innerscene.com/tools/library/3d-parts/esp32-devkitc-v4-layout-1ab70892",
+  },
+  'ens160': {
+    label: "ENS160 air-quality module",
+    category: "Electronics",
+    description: "Board outline follows the DFRobot reference. Package detail and placement are illustrative. Measures air-quality signals.",
+    evidence: "Vendor-referenced reconstruction",
+    source: "https://wiki.dfrobot.com/sen0514",
+  },
+  'aht21': {
+    label: "AHT21 temperature and humidity sensor",
+    category: "Electronics",
+    description: "Separate temperature and humidity sensing element. Breakout board and mounting are illustrative.",
+    evidence: "Vendor-referenced reconstruction",
+    source: "https://www.aosong.com/userfiles/files/media/AHT21%20%E8%8B%B1%E6%96%87%E7%89%88%E8%AF%B4%E6%98%8E%E4%B9%A6%20A0%202020-12-8.pdf",
+  },
+  'max30105': {
+    label: "MAX30105 optical particle sensor",
+    category: "Electronics",
+    description: "A vendor-referenced optical module with illustrative breakout geometry.",
+    evidence: "Vendor-referenced reconstruction",
+    source: "https://www.analog.com/media/en/technical-documentation/data-sheets/max30105.pdf",
+  },
+  'io-subboard': {
+    label: "Sensor and control daughterboard",
+    category: "Electronics",
+    description: "Shows how the controls and sensing area could connect to the main board.",
+    evidence: "Illustrative reconstruction",
+    source: "Team BSS original 6S business plan · mask breakdown and cost table",
+  },
+  'speaker': {
+    label: "2 W speaker",
+    category: "Electronics",
+    description: "Original BOM names a 2 W speaker. The display uses a generic speaker package.",
+    evidence: "Illustrative reconstruction",
+    source: "Team BSS original 6S business plan · mask breakdown and cost table",
+  },
+  'buzzer': {
+    label: "Piezo buzzer",
+    category: "Electronics",
+    description: "A stand-alone conceptual alert buzzer for the cutaway.",
+    evidence: "Illustrative reconstruction",
+    source: "Team BSS original 6S business plan · mask breakdown and cost table",
+  },
+  'microphone': {
+    label: "Noise-reducing microphone",
+    category: "Electronics",
+    description: "The BOM specifies a microphone. The visual uses a miniature microphone package.",
+    evidence: "Illustrative reconstruction",
+    source: "Team BSS original 6S business plan · mask breakdown and cost table",
+  },
+  'headlamp': {
+    label: "High-intensity escape headlamp",
+    category: "Electronics",
+    description: "The headlamp shown in the original product breakdown.",
+    evidence: "Illustrative reconstruction",
+    source: "Team BSS original 6S business plan · mask breakdown and cost table",
+  },
+  'laser-locator': {
+    label: "Laser locator module",
+    category: "Electronics",
+    description: "Illustrative exterior housing for the locator named in the original product diagram.",
+    evidence: "Illustrative reconstruction",
+    source: "Team BSS original 6S business plan · mask breakdown and cost table",
+  },
+  'warning-led': {
+    label: "WS2812B warning light",
+    category: "Electronics",
+    description: "The BOM specifies WS2812B lights. The pack illustrates the visible indicator components.",
+    evidence: "Illustrative reconstruction",
+    source: "Team BSS original 6S business plan · mask breakdown and cost table",
+  },
+  'battery': {
+    label: "1,000 mAh battery pack",
+    category: "Electronics",
+    description: "Capacity from the BSS cost table. The pouch dimensions and connector are illustrative.",
+    evidence: "Illustrative reconstruction",
+    source: "Team BSS original 6S business plan · mask breakdown and cost table",
+  },
+  'power-board': {
+    label: "Battery and USB power board",
+    category: "Electronics",
+    description: "Conceptual power-control board for the cutaway.",
+    evidence: "Illustrative reconstruction",
+    source: "Team BSS original 6S business plan · mask breakdown and cost table",
+  },
+  'charging-coil': {
+    label: "Wireless charging coil",
+    category: "Electronics",
+    description: "Coil visualization based on the 5 W wireless charging line of the BOM.",
+    evidence: "Illustrative reconstruction",
+    source: "Team BSS original 6S business plan · mask breakdown and cost table",
+  },
+  'charging-board': {
+    label: "Wireless charging receiver board",
+    category: "Electronics",
+    description: "Separate receiver electronics for the illustrated charging system.",
+    evidence: "Illustrative reconstruction",
+    source: "Team BSS original 6S business plan · mask breakdown and cost table",
+  },
+  'left-ear-band': {
+    label: "Left ear band",
+    category: "Shell and wear",
+    description: "Flexible ear loop and mounting tabs. Fit and routing are indicative.",
+    evidence: "Illustrative reconstruction",
+    source: "Team BSS original 6S business plan · mask breakdown and cost table",
+  },
+  'right-ear-band': {
+    label: "Right ear band",
+    category: "Shell and wear",
+    description: "Flexible ear loop and mounting tabs. Fit and routing are indicative.",
+    evidence: "Illustrative reconstruction",
+    source: "Team BSS original 6S business plan · mask breakdown and cost table",
+  },
+  'head-handle': {
+    label: "Quick-donning pull handle",
+    category: "Shell and wear",
+    description: "The original mask diagram calls out a pull handle.",
+    evidence: "Illustrative reconstruction",
+    source: "Team BSS original 6S business plan · mask breakdown and cost table",
+  },
+  'handle-liner': {
+    label: "Flexible pull-handle liner",
+    category: "Shell and wear",
+    description: "Soft grip liner called out in the original mask diagram.",
+    evidence: "Illustrative reconstruction",
+    source: "Team BSS original 6S business plan · mask breakdown and cost table",
+  },
+  'goggles-frame': {
+    label: "Split protective goggles frame",
+    category: "Accessories",
+    description: "Separate eye-protection accessory identified in the original diagram and cost table.",
+    evidence: "Illustrative reconstruction",
+    source: "Team BSS original 6S business plan · mask breakdown and cost table",
+  },
+  'goggles-lenses': {
+    label: "Protective goggles lenses",
+    category: "Accessories",
+    description: "Tinted lenses are visual models based on the original eyewear callout.",
+    evidence: "Illustrative reconstruction",
+    source: "Team BSS original 6S business plan · mask breakdown and cost table",
+  },
+  'wireless-dock': {
+    label: "Wireless charging dock",
+    category: "Accessories",
+    description: "External charging base called out in the original mask breakdown.",
+    evidence: "Illustrative reconstruction",
+    source: "Team BSS original 6S business plan · mask breakdown and cost table",
+  },
+}
+
+/** How many parts the model actually carries, for the caption. */
+export const teardownCount = 47

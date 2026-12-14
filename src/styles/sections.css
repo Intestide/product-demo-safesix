@@ -1,0 +1,1335 @@
+/* Section layers ---------------------------------------------------------
+   Hero, the white room, the evidence plate and the showcase. Kept in one file
+   because they are stacked in two sticky stages and their z-indexes,
+   pointer-events rules and custom properties only make sense read together. */
+
+/* Hero scene ---------------------------------------------------------------
+   The stage is sticky inside a taller section: the frame holds still while
+   scroll progress drives the mask under the page and the paper up over it. */
+
+.scene {
+  height: 210svh;
+  /* `clip` rather than `hidden`: hidden would make the section a scroll
+     container and kill the sticky stage inside it. */
+  overflow: clip;
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+/* Two pages and a bit of travel: the exit, the sweep and the camera pull-back
+   all happen in the first half, so a shorter section would turn the transition
+   into a flicker. */
+.scene--two-acts {
+  height: 420svh;
+}
+
+/* Type layer: above the smoke (50), below the product (60), so the product
+   reads in front of the headline. */
+.hero-copy {
+  position: absolute;
+  inset: 0;
+  z-index: 55;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.title {
+  /* Driven from App's scroll callback, not GSAP: the type is gone by the time
+     the paper reaches it, so it never ghosts over the room. */
+  opacity: var(--hero-copy, 1);
+  transform: translate3d(0, calc((1 - var(--hero-copy, 1)) * -2rem), 0);
+  will-change: opacity, transform;
+  font-family: var(--serif);
+  font-size: clamp(4rem, 18vw, 20rem);
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  text-align: center;
+  /* 0.6 white measured 2.3:1 against the old mid-grey field. With the smoke
+     pulled down to a dark stage, 0.78 white measures 6.3:1 and keeps the pale,
+     half-present quality the hero was drawn for. */
+  color: rgba(255, 255, 255, 0.78);
+}
+
+/* 3D layer — above the smoke, but never steals pointer events: hover and
+   click are resolved by raycasting the pointer against the mesh. */
+.product-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+}
+
+.product-canvas canvas {
+  display: block;
+}
+
+/* The smoke canvas normally invites you to push it around; over the product
+   it advertises clickability instead. */
+body.is-hovering-product .smoke-screen__canvas {
+  cursor: pointer;
+}
+
+/* Belt and braces: R3F marks its own container interactive by default. */
+.product-canvas > div,
+.product-canvas canvas {
+  pointer-events: none;
+}
+
+/* Second act: the room ------------------------------------------------------
+   The paper does not fade in, it *rises*: the room is a full frame with a
+   feathered, lit leading edge sweeping up over the hero. Two consequences,
+   both of them the point:
+
+   - no frame anywhere in the transition is one flat colour. At every instant
+     the top of the screen is the dark stage and the bottom is a finished
+     studio, joined by a soft seam;
+   - the two scenes are never blended across the whole frame, which is the grey
+     mud a crossfade ends on. The seam is 16% of the viewport tall and it is
+     moving.
+
+   `--sweep` is written once per frame on the section by App (0 → 1). */
+
+.room-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 62;
+  pointer-events: none;
+  --edge: calc(var(--sweep, 0) * 100%);
+  /* Fully transparent at rest, so the hero's first frame has no paper strip in
+     it; opaque by the time the edge is worth looking at. */
+  opacity: clamp(0, calc(var(--sweep, 0) * 40), 1);
+  -webkit-mask-image: linear-gradient(
+    to top,
+    #000 0%,
+    #000 calc(var(--edge) - 4%),
+    rgba(0, 0, 0, 0) calc(var(--edge) + 14%)
+  );
+  mask-image: linear-gradient(
+    to top,
+    #000 0%,
+    #000 calc(var(--edge) - 4%),
+    rgba(0, 0, 0, 0) calc(var(--edge) + 14%)
+  );
+}
+
+.room-canvas {
+  position: absolute;
+  inset: 0;
+  /* Paper, not white-on-paint: the canvas clears to the same value, so this is
+     invisible unless the WebGL context is lost — in which case the room reads
+     as an empty sheet instead of a black screen. */
+  background: #f8f6f1;
+}
+
+.room-canvas canvas {
+  display: block;
+}
+
+.room-canvas > div,
+.room-canvas canvas {
+  pointer-events: none;
+}
+
+/* The seam itself: a warm highlight riding the paper's leading edge, so the
+   two images are joined by light rather than by an edge. Screen-blended and
+   blurred, it only ever adds on the dark side of the seam. */
+.sweep-edge {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 63;
+  top: calc((1 - var(--sweep, 0)) * 100%);
+  height: 22svh;
+  translate: 0 -50%;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 240, 220, 0.42) 46%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  filter: blur(14px);
+  mix-blend-mode: screen;
+  /* Strongest when the seam is mid-frame; gone at both ends of the travel. */
+  opacity: clamp(0, calc(min(var(--sweep, 0), 1 - var(--sweep, 0)) * 3), 1);
+}
+
+/* The cursor echo is screen-blended lime — it disappears on paper, and the room
+   has no pointer affordances of its own. */
+html.is-room .cursor-follower {
+  display: none;
+}
+
+/* The evidence -------------------------------------------------------------
+   Section 2's research, as a data sheet: four figures in a ruled 2×2, the race
+   against time, the sources — and a plotter head that reads the column.
+
+   Two numbers are written on the section once per frame by App:
+   `--rc` (the sheet arriving, 0.30 → 0.62 of page progress) and `--head` (the
+   head travelling down the column, 0.58 → 0.96). Every block carries its own
+   `--at`, the point on the head's travel where it is measured, and derives its
+   own `--in` from the two — so the column lights in reading order, driven by
+   one line moving down the page, and nothing fades in on its own.
+
+   No transitions anywhere: a transition on a value written per frame is a
+   smear, and the whole point is that a reader can park mid-scan and see it. */
+
+.plate {
+  position: absolute;
+  z-index: 70;
+  top: 35.5%;
+  bottom: 4.5%;
+  left: 60%;
+  right: 3%;
+  padding-left: 1.15rem;
+  pointer-events: none;
+  color: #14161a;
+  --h: var(--head, 0);
+  --rc2: var(--rc, 0);
+  /* The sheet's own structure — rules, tracks, the rail — arrives with the
+     paper; only what goes *inside* the cells waits for the head. */
+  --form: clamp(0, calc((var(--rc2) - 0.04) * 4), 1);
+  /* Gated as a whole: the sheet sits above the room layer so it can overlay the
+     canvas, which means that while the hero still covers the room it must not
+     paint anything at all. It waits for the paper, not for the copy ramp. */
+  opacity: clamp(0, calc((var(--sweep, 0) - 0.62) * 6), 1);
+}
+
+/* The head ---------------------------------------------------------------
+   A hairline rail down the column's left edge and a tick that travels it. The
+   rail is the same weight as every rule on the sheet; the tick is the only
+   accent in the column besides SafeSix's bar. */
+
+.plate__rail {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: rgba(20, 22, 26, 0.12);
+  opacity: var(--form);
+}
+
+.plate__rail-tick {
+  position: absolute;
+  left: -3px;
+  top: calc(var(--h) * 100%);
+  width: 7px;
+  height: 1px;
+  background: #7f9c12;
+  box-shadow: 0 0 8px rgba(127, 156, 18, 0.45);
+}
+
+/* Blocks ------------------------------------------------------------------ */
+
+.plate__head,
+.figures,
+.race,
+.plate__sources {
+  --in: clamp(0, calc((var(--h) - var(--at, 0)) * 11), 1);
+}
+
+.figure,
+.race__row {
+  --in: clamp(0, calc((var(--h) - var(--at, 0)) * 11), 1);
+}
+
+.plate__head {
+  opacity: var(--form);
+}
+
+.plate__eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #5b6068;
+}
+
+.plate__lede {
+  margin-top: 0.5rem;
+  max-width: 42ch;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: #22262c;
+  text-wrap: pretty;
+  /* The line arrives left to right: the head is a pen, so the copy is written
+     rather than faded. */
+  clip-path: inset(0 calc((1 - var(--form)) * 100%) 0 0);
+}
+
+/* The figures -------------------------------------------------------------
+   Two columns, hairline cell rules: a data sheet, not a stack of cards. The
+   rules draw out from the left as the head passes them, which is what makes a
+   grid of numbers feel *plotted*. */
+
+.figures {
+  --at: 0.1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin: 0.9rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.figure {
+  position: relative;
+  padding: 0.62rem 1.3rem 0.66rem 0;
+}
+
+.figure::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: rgba(20, 22, 26, 0.16);
+  transform: scaleX(var(--form));
+  transform-origin: left center;
+}
+
+.figure::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 1px;
+  background: rgba(20, 22, 26, 0.16);
+  transform: scaleY(var(--form));
+  transform-origin: top center;
+}
+
+.figure:nth-child(odd)::before {
+  display: none;
+}
+
+.figure:nth-child(-n + 2) {
+  border-top: 1px solid rgba(20, 22, 26, 0.16);
+  border-image: linear-gradient(
+      to right,
+      rgba(20, 22, 26, 0.16) calc(var(--form) * 100%),
+      transparent calc(var(--form) * 100%)
+    )
+    1;
+}
+
+.figure:nth-child(even) {
+  padding-left: 1.3rem;
+}
+
+.figure__value {
+  display: flex;
+  align-items: baseline;
+  gap: 0.08em;
+  line-height: 0.85;
+  /* The digit rises out of its own baseline, so a figure is plotted into its
+     cell instead of appearing in it. The mask has to clip it. */
+  overflow: hidden;
+}
+
+.figure__digits {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 3.4vw, 3.2rem);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  font-variant-numeric: tabular-nums;
+  color: #101215;
+  transform: translateY(calc((1 - var(--in)) * 104%));
+}
+
+.figure__unit {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  letter-spacing: 0.03em;
+  color: #6b7078;
+  /* Hidden until the cell is being measured: an orphan "s" on a blank sheet is
+     the one thing that gives the empty state away. */
+  opacity: var(--in);
+}
+
+.figure__label {
+  display: block;
+  margin-top: 0.45rem;
+  max-width: 22ch;
+  font-size: 0.86rem;
+  line-height: 1.35;
+  color: #22262c;
+  opacity: var(--in);
+}
+
+.figure__note {
+  display: block;
+  margin-top: 0.25rem;
+  max-width: 30ch;
+  font-family: var(--font-mono);
+  /* 0.64rem of #767b82 measured 10.2px at 3.95:1 — under AA for body text. */
+  font-size: 0.7rem;
+  line-height: 1.45;
+  letter-spacing: 0.01em;
+  color: #5f646c;
+  opacity: var(--in);
+}
+
+/* The race ---------------------------------------------------------------
+   One scale (0–60 s) for all three bars, because the point is how long the
+   third one is next to the other two. */
+
+.race {
+  --at: 0.46;
+  margin-top: 0.8rem;
+}
+
+.race__title {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #5b6068;
+  opacity: var(--in);
+}
+
+.race__rows {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0.6rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.race__row {
+  display: grid;
+  grid-template-columns: 8.4rem 1fr 2.9rem;
+  align-items: center;
+  gap: 0.7rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.03em;
+  opacity: var(--in);
+}
+
+.race__label {
+  color: #2c3037;
+}
+
+.race__track {
+  position: relative;
+  height: 8px;
+  background: rgba(20, 22, 26, 0.09);
+  opacity: var(--form);
+}
+
+.race__bar {
+  position: absolute;
+  inset: 0;
+  background: #262b33;
+  transform-origin: left center;
+  transform: scaleX(calc(var(--w) * var(--in)));
+}
+
+.race__row--accent .race__bar {
+  background: #7f9c12;
+}
+
+.race__row--muted .race__bar {
+  /* #b0a99b measured 1.9:1 on the paper — a bar you cannot see is not a bar.
+     Warm grey, one step down: still quieter than the black, still readable. */
+  background: #8f887a;
+}
+
+.race__value {
+  text-align: right;
+  color: #6b7078;
+  font-variant-numeric: tabular-nums;
+}
+
+.race__ticks {
+  display: flex;
+  justify-content: space-between;
+  margin: 0.35rem 2.9rem 0 9.1rem;
+  font-family: var(--font-mono);
+  /* The axis is read as a scale, so it has to clear AA like any other label. */
+  font-size: 0.64rem;
+  color: #6b7078;
+  font-variant-numeric: tabular-nums;
+  opacity: var(--in);
+}
+
+.plate__sources {
+  --at: 0.78;
+  margin-top: 0.7rem;
+  padding-top: 0.5rem;
+  max-width: 56ch;
+  border-top: 1px solid rgba(20, 22, 26, 0.14);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+  color: #5f646c;
+  opacity: var(--in);
+}
+
+/* A shorter window: the sheet keeps its figures and its race and gives up the
+   per-figure notes, which are the least load-bearing line in each cell. */
+@media (max-height: 880px) {
+  .figure__note {
+    display: none;
+  }
+
+  .plate__lede {
+    max-width: 38ch;
+  }
+
+  .figures {
+    margin-top: 0.7rem;
+  }
+
+  .race {
+    margin-top: 0.7rem;
+  }
+
+  .plate__sources {
+    margin-top: 0.6rem;
+    font-size: 0.66rem;
+  }
+}
+
+/* A narrower window: the column keeps its position, the type tightens. */
+@media (max-width: 1180px) {
+  .plate {
+    left: 58%;
+    right: 3%;
+  }
+
+  .figure__digits {
+    font-size: clamp(1.7rem, 2.6vw, 2.5rem);
+  }
+
+  .race__row {
+    grid-template-columns: 6.4rem 1fr 2.4rem;
+  }
+
+  .race__ticks {
+    margin-left: 7.1rem;
+    margin-right: 2.4rem;
+  }
+}
+
+/* A portrait frame cannot hold a sheet beside a street: it moves under the
+   type, loses its race and its notes, and the figures keep their numbers and
+   their one-line labels. */
+@media (max-width: 900px) {
+  .plate {
+    top: 64%;
+    bottom: auto;
+    left: var(--gutter);
+    right: var(--gutter);
+    padding-left: 0.9rem;
+  }
+
+  .plate__lede,
+  .figure__note,
+  .race,
+  .plate__sources {
+    display: none;
+  }
+
+  .figure {
+    padding: 0.6rem 0.8rem 0.6rem 0;
+  }
+
+  .figure:nth-child(even) {
+    padding-left: 0.8rem;
+  }
+
+  .figure__digits {
+    font-size: clamp(1.7rem, 8vw, 2.3rem);
+  }
+
+  .figure__label {
+    margin-top: 0.3rem;
+    font-size: 0.7rem;
+  }
+}
+
+/* Cursor follower ----------------------------------------------------------
+   An echo of the pointer: a dot that tracks it and a ring on a long leash.
+   Screen blend so it reads over both the bright smoke and the dark product. */
+.cursor-follower {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  pointer-events: none;
+}
+
+.cursor-follower__dot,
+.cursor-follower__ring {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  opacity: 0;
+  will-change: transform;
+  transition: opacity 0.3s var(--ease-out-expo);
+  mix-blend-mode: screen;
+}
+
+.cursor-follower__dot {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+}
+
+.cursor-follower__ring {
+  width: 30px;
+  height: 30px;
+  margin: -15px 0 0 -15px;
+  border: 1px solid rgba(201, 243, 29, 0.5);
+}
+
+@media (pointer: coarse) {
+  .cursor-follower {
+    display: none;
+  }
+}
+
+/* Smoke screen module ----------------------------------------------------- */
+
+/* Hero shell: positioned so the canvas fills it, and stacked above the
+   film-grain overlay in global.css. */
+.smoke-screen__canvas {
+  z-index: 50;
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+/* Shown only when a renderer refuses to start — see SceneBoundary. */
+.scene-warning {
+  position: absolute;
+  left: 50%;
+  bottom: 18svh;
+  z-index: 90;
+  translate: -50% 0;
+  max-width: 32ch;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  line-height: 1.6;
+  letter-spacing: 0.08em;
+  text-align: center;
+  color: var(--fg-dim);
+  pointer-events: none;
+}
+
+/* Section 3: the drafting table ---------------------------------------------
+   A different room, on purpose: section 2's paper arrives here as a drawing
+   sheet with the chapter's number on it, and it is pulled out from under the
+   mask — the object stays, the drawing leaves, and what was under it is ink.
+   The mask is above the sheet the whole time, so the transition is not a
+   curtain being lifted off a picture. */
+
+.showcase {
+  /* The sheet, then the explode, then the picking. Long on purpose: nine parts
+     opening one after another need distance to be read as a sequence, and a
+     reader who parks inside the diagram has to be able to. */
+  /* Long: three groups spread, then a reader reads and opens them one at a
+     time, and the assembly keeps turning the whole way. */
+  height: 900svh;
+  overflow: clip;
+  background: #08090b;
+  color: #eef1f4;
+}
+
+.showcase__stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+  background: #08090b;
+  color-scheme: dark;
+}
+
+.showcase__canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.showcase__canvas canvas {
+  display: block;
+}
+
+.showcase__canvas > div,
+.showcase__canvas canvas {
+  pointer-events: none;
+}
+
+/* A part under the pointer is a control, so the stage advertises it. The class
+   is written from the 3D loop through `showcaseState.hover`. */
+.showcase__stage.is-pick {
+  cursor: pointer;
+}
+
+/* The drawing sheet ------------------------------------------------------
+   Under the canvas: the mask is lying on the sheet, not hidden behind it, and
+   the sheet is pulled away downwards as the reader arrives. */
+
+.showcase__sheet {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background: #f8f6f1;
+  color: #14161a;
+  will-change: transform;
+  /* 0 at rest, 1 when fully pulled away: `--lift` is written per frame. The
+     small turn is what makes it read as a sheet being pulled, not as a wipe.
+     The travel is 118%, not 104%: once the sheet is turned, its bottom-left
+     corner still lands inside the frame at 104% and leaves a paper sliver on
+     the drawing table. The last 2% of the lift also clears any residue. */
+  transform: translate3d(0, calc(var(--lift, 0) * -118%), 0)
+    rotate(calc(var(--lift, 0) * 2.2deg));
+  transform-origin: 12% 100%;
+  opacity: clamp(0, calc((1 - var(--lift, 0)) * 50), 1);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45);
+}
+
+.showcase__sheet-grid {
+  position: absolute;
+  inset: 0;
+  /* The room's grid, one step lighter — the same paper, drawn on. Masked away
+     at the middle so it never runs through the model. */
+  background-image:
+    linear-gradient(to right, rgba(20, 22, 26, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 22, 26, 0.06) 1px, transparent 1px);
+  background-size: 25% 25%;
+  background-position: -1px -1px;
+  -webkit-mask-image: radial-gradient(ellipse at 58% 44%, transparent 18%, #000 76%);
+  mask-image: radial-gradient(ellipse at 58% 44%, transparent 18%, #000 76%);
+}
+
+/* Registration marks: a cross in each corner, the printer's kind. */
+.showcase__mark {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+}
+
+.showcase__mark::before,
+.showcase__mark::after {
+  content: '';
+  position: absolute;
+  background: rgba(20, 22, 26, 0.4);
+}
+
+.showcase__mark::before {
+  left: 50%;
+  top: 0;
+  width: 1px;
+  height: 100%;
+  translate: -50% 0;
+}
+
+.showcase__mark::after {
+  top: 50%;
+  left: 0;
+  height: 1px;
+  width: 100%;
+  translate: 0 -50%;
+}
+
+.showcase__mark--tl {
+  top: 3.5%;
+  left: 3%;
+}
+
+.showcase__mark--tr {
+  top: 3.5%;
+  right: 3%;
+}
+
+.showcase__mark--bl {
+  bottom: 3.5%;
+  left: 3%;
+}
+
+.showcase__mark--br {
+  bottom: 3.5%;
+  right: 3%;
+}
+
+.showcase__sheet-copy {
+  position: absolute;
+  left: var(--gutter);
+  bottom: var(--gutter);
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.showcase__sheet-index {
+  font-family: var(--font-display);
+  font-size: clamp(4rem, 14vw, 11rem);
+  font-weight: 500;
+  line-height: 0.78;
+  letter-spacing: -0.05em;
+  color: #14161a;
+}
+
+.showcase__sheet-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 4vw, 2.6rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.showcase__sheet-note {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #6b7078;
+}
+
+.showcase__sheet-figure {
+  position: absolute;
+  right: var(--gutter);
+  bottom: var(--gutter);
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #7a828a;
+}
+
+/* Copy ------------------------------------------------------------------- */
+
+.showcase__intro {
+  position: absolute;
+  z-index: 4;
+  top: clamp(2rem, 9svh, 6.5rem);
+  left: var(--gutter);
+  max-width: 26ch;
+  pointer-events: none;
+  /* The sheet carries its own title while it is up; this copy is for the
+     drawing table underneath, so it arrives with the ink — and only once the
+     sheet is nearly off the frame, or the two titles overlap mid-sentence. */
+  opacity: clamp(0, calc((var(--lift, 0) - 0.88) * 10), 1);
+}
+
+.showcase__intro .eyebrow {
+  color: #8f98a3;
+}
+
+.showcase__title {
+  margin-top: 0.9rem;
+  font-size: clamp(1.9rem, 4.2vw, 3.4rem);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+  color: #eef1f4;
+}
+
+.showcase__lead {
+  margin-top: 0.9rem;
+  font-size: var(--text-sm);
+  line-height: 1.55;
+  color: #98a1ac;
+  text-wrap: pretty;
+}
+
+/* The three systems, numbered, as a contents list for the stage. It is the
+   only place the reader is told the section has an order — a numbered list of
+   what is about to spread, not a menu. */
+.showcase__index {
+  display: grid;
+  gap: 0.32rem;
+  margin: 1.1rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #7a828a;
+}
+
+.showcase__index li {
+  display: flex;
+  gap: 0.7rem;
+  align-items: baseline;
+  transition: color 0.3s var(--ease-out-expo);
+}
+
+.showcase__index li span {
+  color: #5b6068;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The system the reader is on, and the ones dimmed while a panel is open. */
+.showcase__index li[data-state='open'] {
+  color: #eef1f4;
+}
+
+.showcase__index li[data-state='open'] span {
+  color: var(--accent);
+}
+
+.showcase__index li[data-state='idle'] {
+  color: #5b6068;
+}
+
+/* The affordance: one line, bottom left, with the live dot the rest of the page
+   uses for "this is interactive". It steps aside while a panel is open. */
+.showcase__hint {
+  position: absolute;
+  z-index: 4;
+  left: var(--gutter);
+  bottom: var(--gutter);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #8f98a3;
+  pointer-events: none;
+  /* Gated on stage one, not the sheet: the groups are only pickable once they
+     have spread (`--groups` is written per frame by the section), and a hint
+     that invites a click on an empty target is a lie. */
+  opacity: clamp(0, calc((var(--groups, 0) - 0.45) * 4), 1);
+  transition: opacity 0.25s var(--ease-out-expo);
+}
+
+.showcase__hint[data-state='hidden'] {
+  opacity: 0;
+}
+
+.showcase__hint-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 12px var(--accent);
+}
+
+/* The component panel -----------------------------------------------------
+   Opened by pointing at a part and latched there — moving the pointer off the
+   part does not close it, because a panel that closes on pointer-leave cannot
+   be read. It is replaced when another part is pointed at, and closed only by
+   the reader: the close button, Escape, or a click on the empty stage.
+   Scrolling never closes it. */
+
+/* The title stays put. It used to step aside for the panel, which was right
+   when a panel meant a deliberate click; now that the panel follows the
+   pointer, a heading that vanished on every pass over the model would read as
+   the section falling apart. The panel takes the hint's corner instead — the
+   two are never on screen at once. */
+.showcase__intro {
+  transition:
+    opacity 0.32s var(--ease-out-expo),
+    transform 0.32s var(--ease-out-expo);
+}
+
+.part-panel {
+  position: absolute;
+  z-index: 6;
+  /* Bottom-left: the corner the hint vacates, clear of the diagram in the
+     right-hand part of the frame and clear of the title above it. */
+  left: var(--gutter);
+  bottom: var(--gutter);
+  width: min(26rem, 29vw);
+  padding: 1.15rem 1.25rem 1.35rem;
+  border: 1px solid rgba(238, 241, 244, 0.12);
+  background: rgba(10, 13, 17, 0.82);
+  backdrop-filter: blur(14px);
+  color: #eef1f4;
+  /* Not a scroll animation: opening is a discrete event, so this one gets a
+     transition — and it is the only element here that closes itself. */
+  opacity: 0;
+  transform: translateY(0.6rem);
+  pointer-events: none;
+  transition:
+    opacity 0.28s var(--ease-out-expo),
+    transform 0.28s var(--ease-out-expo);
+}
+
+.part-panel.is-open {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.part-panel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid rgba(238, 241, 244, 0.12);
+}
+
+.part-panel__cat {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #8f98a3;
+}
+
+.part-panel__close {
+  appearance: none;
+  border: 0;
+  background: none;
+  padding: 0.2rem 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #b9c1cb;
+  cursor: pointer;
+  transition: color 0.2s var(--ease-out-expo);
+}
+
+.part-panel__close:hover {
+  color: var(--accent);
+}
+
+.part-panel__inner {
+  /* A part change is one line of type changing under the reader's eye: a short
+     rise is enough to say "this is a new record" without re-running the
+     panel's own open transition. */
+  animation: panel-swap 0.24s var(--ease-out-expo) both;
+}
+
+@keyframes panel-swap {
+  from {
+    opacity: 0;
+    transform: translateY(0.35rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* The context line: which system the part belongs to, and which category the
+   pack files it under. Above the name, because the name is the answer and the
+   system is the address. */
+.part-panel__sys {
+  margin-top: 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #8f98a3;
+}
+
+.part-panel__name {
+  margin-top: 0.3rem;
+  font-size: clamp(1.25rem, 1.8vw, 1.6rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.part-panel__role {
+  margin-top: 0.35rem;
+  font-size: var(--text-sm);
+  line-height: 1.45;
+  color: #a8b1bc;
+}
+
+/* The record: what the part is evidenced by, and where it came from. A
+   definition list, not prose — a jury reads the two labels, and the rows keep
+   the rhythm of the sheet's other annotations. */
+.part-panel__meta {
+  display: grid;
+  gap: 0.55rem;
+  margin: 1.1rem 0 0;
+  padding-top: 0.9rem;
+  border-top: 1px solid rgba(238, 241, 244, 0.12);
+}
+
+.part-panel__meta div {
+  display: grid;
+  grid-template-columns: 4.6rem 1fr;
+  gap: 0.7rem;
+  align-items: baseline;
+}
+
+.part-panel__meta dt {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #8f98a3;
+}
+
+.part-panel__meta dd {
+  margin: 0;
+  font-size: 0.72rem;
+  line-height: 1.4;
+  color: #b9c1cb;
+  text-wrap: pretty;
+  /* Sources are URLs and CAD file names; they have to break rather than
+     widen the panel. */
+  overflow-wrap: anywhere;
+}
+
+/* A portrait frame cannot hold a panel beside the diagram: the copy shrinks and
+   the panel becomes a bottom sheet. */
+@media (max-width: 900px), (pointer: coarse) and (max-width: 1024px) {
+  .showcase__intro {
+    max-width: 20ch;
+  }
+
+  .showcase__sheet-figure {
+    display: none;
+  }
+
+  .part-panel {
+    top: auto;
+    left: var(--gutter);
+    right: var(--gutter);
+    bottom: 4svh;
+    width: auto;
+    /* A long source string must not turn the sheet into a curtain over the
+       object it is describing. */
+    max-height: 46svh;
+    overflow: auto;
+    translate: none;
+  }
+}
+
+/* Section 4 — the threshold ------------------------------------------------
+   A chamber of air that scroll straightens. The stage is dark and empty on
+   purpose: the only light in it is the stream, so the section reads as an
+   instrument rather than as another illustration.
+
+   Two numbers are written on the stage once per frame by the section:
+   `--align` (turbulence → laminar) and `--copy` (the type arriving). Everything
+   in here — the type's alignment, the rail, the fades — is derived from them,
+   so the page and the field can never disagree. */
+
+.threshold {
+  position: relative;
+  /* Long: the field has to be seen swirling before it is seen straightening,
+     and the type needs room to arrive after it has. */
+  height: 360svh;
+  background: #07080a;
+}
+
+.threshold__stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Atmosphere: a low, wide pool of light under the flow and nothing else. */
+.threshold__glow {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 60% 42% at 52% 54%, rgba(201, 243, 29, 0.07), transparent 70%),
+    radial-gradient(ellipse 80% 55% at 50% 108%, rgba(255, 255, 255, 0.06), transparent 72%);
+  pointer-events: none;
+}
+
+.flow-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* The copy sits in the left third, clear of the stream's throat. */
+.threshold__copy {
+  position: absolute;
+  z-index: 3;
+  left: var(--gutter);
+  top: 40%;
+  translate: 0 -50%;
+  max-width: 30ch;
+  opacity: calc(0.18 + var(--copy, 0) * 0.82);
+}
+
+.threshold__title {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 6.4vw, 6.2rem);
+  font-weight: 500;
+  line-height: 0.94;
+  letter-spacing: -0.04em;
+  color: #f2f4f6;
+  margin: 0.6rem 0 1.4rem;
+}
+
+/* Each line starts offset and lands flush as the flow aligns — the type is
+   buffeted by the same turbulence the field is, then settles with it. One
+   number, three different throws, so it never reads as a block sliding. */
+.threshold__line {
+  display: block;
+  white-space: nowrap;
+  translate: calc((1 - var(--align, 0)) * var(--throw, 0) * 1.1rem) 0;
+  transition: none;
+}
+
+.threshold__line:nth-child(1) {
+  --throw: 0.6;
+}
+
+.threshold__line:nth-child(2) {
+  --throw: -1;
+}
+
+.threshold__line:nth-child(3) {
+  --throw: 0.25;
+}
+
+.threshold__lead {
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  line-height: 1.55;
+  color: rgba(242, 244, 246, 0.56);
+  max-width: 30ch;
+}
+
+/* The figures, as a bare column of ruled slots — no card, no chrome. */
+.threshold__slots {
+  position: absolute;
+  z-index: 3;
+  right: var(--gutter);
+  bottom: clamp(3rem, 9svh, 7rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+  width: min(15rem, 24vw);
+  opacity: calc(0.15 + var(--copy, 0) * 0.85);
+}
+
+.threshold__slot {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 0.2rem 0.8rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid rgba(242, 244, 246, 0.16);
+}
+
+.threshold__slot-label {
+  grid-column: 1;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(242, 244, 246, 0.5);
+}
+
+.threshold__slot-value {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  line-height: 1;
+  color: #f2f4f6;
+}
+
+.threshold__slot-note {
+  grid-column: 1;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.1em;
+  color: rgba(242, 244, 246, 0.3);
+}
+
+/* The rail: where the reader is in the straightening, without a number. Three
+   ticks that fall into line with the hairline as the field does. */
+.threshold__rail {
+  position: absolute;
+  z-index: 3;
+  right: calc(var(--gutter) * 0.55);
+  top: 50%;
+  translate: 0 -50%;
+  height: 38svh;
+  width: 1px;
+  opacity: calc(0.2 + var(--copy, 0) * 0.5);
+}
+
+.threshold__rail-line {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(242, 244, 246, 0.32) 22%,
+    rgba(242, 244, 246, 0.32) 78%,
+    transparent
+  );
+}
+
+.threshold__rail-tick {
+  position: absolute;
+  left: 1px;
+  height: 1px;
+  background: #c9f31d;
+  /* The tick starts thrown off the rail and lands on it. */
+  width: calc(6px + var(--align, 0) * 10px);
+  translate: calc((1 - var(--align, 0)) * 6px) 0;
+}
+
+.threshold__rail-tick--a {
+  top: 22%;
+  opacity: 0.9;
+}
+
+.threshold__rail-tick--b {
+  top: 50%;
+  opacity: 0.55;
+}
+
+.threshold__rail-tick--c {
+  top: 78%;
+  opacity: 0.3;
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .threshold__copy {
+    top: 38%;
+    max-width: 22ch;
+  }
+
+  .threshold__slots {
+    width: min(13rem, 46vw);
+  }
+
+  .threshold__rail {
+    display: none;
+  }
+}

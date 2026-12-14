@@ -1,0 +1,508 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-09T13:23:28+08:00",
+  "title": "Design System: SafeSix",
+  "extensions": {
+    "colorMeta": {
+      "smoked-black": {
+        "role": "neutral",
+        "displayName": "Smoked Black",
+        "canonical": "#06070a",
+        "tonalRamp": [
+          "oklch(15.0% 0.0019 268.5)",
+          "oklch(26.4% 0.0049 268.5)",
+          "oklch(37.9% 0.0068 268.5)",
+          "oklch(49.3% 0.0077 268.5)",
+          "oklch(60.7% 0.0077 268.5)",
+          "oklch(72.1% 0.0068 268.5)",
+          "oklch(83.6% 0.0049 268.5)",
+          "oklch(95.0% 0.0019 268.5)"
+        ]
+      },
+      "charcoal-stage": {
+        "role": "neutral",
+        "displayName": "Charcoal Stage",
+        "canonical": "#0b0e13",
+        "tonalRamp": [
+          "oklch(15.0% 0.0029 260.6)",
+          "oklch(26.4% 0.0074 260.6)",
+          "oklch(37.9% 0.0102 260.6)",
+          "oklch(49.3% 0.0115 260.6)",
+          "oklch(60.7% 0.0115 260.6)",
+          "oklch(72.1% 0.0102 260.6)",
+          "oklch(83.6% 0.0074 260.6)",
+          "oklch(95.0% 0.0029 260.6)"
+        ]
+      },
+      "studio-paper": {
+        "role": "neutral",
+        "displayName": "Studio Paper",
+        "canonical": "#f8f6f1",
+        "tonalRamp": [
+          "oklch(15.0% 0.0017 88.6)",
+          "oklch(26.4% 0.0044 88.6)",
+          "oklch(37.9% 0.0061 88.6)",
+          "oklch(49.3% 0.0069 88.6)",
+          "oklch(60.7% 0.0069 88.6)",
+          "oklch(72.1% 0.0061 88.6)",
+          "oklch(83.6% 0.0044 88.6)",
+          "oklch(95.0% 0.0017 88.6)"
+        ]
+      },
+      "studio-haze": {
+        "role": "neutral",
+        "displayName": "Studio Haze",
+        "canonical": "#efece4",
+        "tonalRamp": [
+          "oklch(15.0% 0.0028 89.7)",
+          "oklch(26.4% 0.0070 89.7)",
+          "oklch(37.9% 0.0097 89.7)",
+          "oklch(49.3% 0.0110 89.7)",
+          "oklch(60.7% 0.0110 89.7)",
+          "oklch(72.1% 0.0097 89.7)",
+          "oklch(83.6% 0.0070 89.7)",
+          "oklch(95.0% 0.0028 89.7)"
+        ]
+      },
+      "bone-white": {
+        "role": "neutral",
+        "displayName": "Bone White",
+        "canonical": "#f4f6f7",
+        "tonalRamp": [
+          "oklch(15.0% 0.0006 228.8)",
+          "oklch(26.4% 0.0016 228.8)",
+          "oklch(37.9% 0.0022 228.8)",
+          "oklch(49.3% 0.0025 228.8)",
+          "oklch(60.7% 0.0025 228.8)",
+          "oklch(72.1% 0.0022 228.8)",
+          "oklch(83.6% 0.0016 228.8)",
+          "oklch(95.0% 0.0006 228.8)"
+        ]
+      },
+      "graphite": {
+        "role": "neutral",
+        "displayName": "Graphite",
+        "canonical": "#8c949e",
+        "tonalRamp": [
+          "oklch(15.0% 0.0044 254.0)",
+          "oklch(26.4% 0.0110 254.0)",
+          "oklch(37.9% 0.0153 254.0)",
+          "oklch(49.3% 0.0172 254.0)",
+          "oklch(60.7% 0.0172 254.0)",
+          "oklch(72.1% 0.0153 254.0)",
+          "oklch(83.6% 0.0110 254.0)",
+          "oklch(95.0% 0.0044 254.0)"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#2a2c30",
+        "tonalRamp": [
+          "oklch(15.0% 0.0019 264.4)",
+          "oklch(26.4% 0.0049 264.4)",
+          "oklch(37.9% 0.0068 264.4)",
+          "oklch(49.3% 0.0077 264.4)",
+          "oklch(60.7% 0.0077 264.4)",
+          "oklch(72.1% 0.0068 264.4)",
+          "oklch(83.6% 0.0049 264.4)",
+          "oklch(95.0% 0.0019 264.4)"
+        ]
+      },
+      "ink-black": {
+        "role": "neutral",
+        "displayName": "Ink Black",
+        "canonical": "#14161a",
+        "tonalRamp": [
+          "oklch(15.0% 0.0022 264.4)",
+          "oklch(26.4% 0.0054 264.4)",
+          "oklch(37.9% 0.0075 264.4)",
+          "oklch(49.3% 0.0085 264.4)",
+          "oklch(60.7% 0.0085 264.4)",
+          "oklch(72.1% 0.0075 264.4)",
+          "oklch(83.6% 0.0054 264.4)",
+          "oklch(95.0% 0.0022 264.4)"
+        ]
+      },
+      "ink-body": {
+        "role": "neutral",
+        "displayName": "Ink Body",
+        "canonical": "#22262c",
+        "tonalRamp": [
+          "oklch(15.0% 0.0032 258.4)",
+          "oklch(26.4% 0.0080 258.4)",
+          "oklch(37.9% 0.0110 258.4)",
+          "oklch(49.3% 0.0124 258.4)",
+          "oklch(60.7% 0.0124 258.4)",
+          "oklch(72.1% 0.0110 258.4)",
+          "oklch(83.6% 0.0080 258.4)",
+          "oklch(95.0% 0.0032 258.4)"
+        ]
+      },
+      "ink-label": {
+        "role": "neutral",
+        "displayName": "Ink Label",
+        "canonical": "#2c3037",
+        "tonalRamp": [
+          "oklch(15.0% 0.0034 261.7)",
+          "oklch(26.4% 0.0087 261.7)",
+          "oklch(37.9% 0.0120 261.7)",
+          "oklch(49.3% 0.0136 261.7)",
+          "oklch(60.7% 0.0136 261.7)",
+          "oklch(72.1% 0.0120 261.7)",
+          "oklch(83.6% 0.0087 261.7)",
+          "oklch(95.0% 0.0034 261.7)"
+        ]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Ink Muted",
+        "canonical": "#6b7078",
+        "tonalRamp": [
+          "oklch(15.0% 0.0035 259.8)",
+          "oklch(26.4% 0.0088 259.8)",
+          "oklch(37.9% 0.0121 259.8)",
+          "oklch(49.3% 0.0137 259.8)",
+          "oklch(60.7% 0.0137 259.8)",
+          "oklch(72.1% 0.0121 259.8)",
+          "oklch(83.6% 0.0088 259.8)",
+          "oklch(95.0% 0.0035 259.8)"
+        ]
+      },
+      "ink-faint": {
+        "role": "neutral",
+        "displayName": "Ink Faint",
+        "canonical": "#767b82",
+        "tonalRamp": [
+          "oklch(15.0% 0.0031 256.7)",
+          "oklch(26.4% 0.0078 256.7)",
+          "oklch(37.9% 0.0107 256.7)",
+          "oklch(49.3% 0.0121 256.7)",
+          "oklch(60.7% 0.0121 256.7)",
+          "oklch(72.1% 0.0107 256.7)",
+          "oklch(83.6% 0.0078 256.7)",
+          "oklch(95.0% 0.0031 256.7)"
+        ]
+      },
+      "paper-hairline": {
+        "role": "neutral",
+        "displayName": "Paper Hairline",
+        "canonical": "#33353a",
+        "tonalRamp": [
+          "oklch(15.0% 0.0023 268.4)",
+          "oklch(26.4% 0.0058 268.4)",
+          "oklch(37.9% 0.0081 268.4)",
+          "oklch(49.3% 0.0091 268.4)",
+          "oklch(60.7% 0.0091 268.4)",
+          "oklch(72.1% 0.0081 268.4)",
+          "oklch(83.6% 0.0058 268.4)",
+          "oklch(95.0% 0.0023 268.4)"
+        ]
+      },
+      "panel-ink": {
+        "role": "neutral",
+        "displayName": "Panel Ink",
+        "canonical": "#b9c1cb",
+        "tonalRamp": [
+          "oklch(15.0% 0.0042 253.9)",
+          "oklch(26.4% 0.0105 253.9)",
+          "oklch(37.9% 0.0145 253.9)",
+          "oklch(49.3% 0.0164 253.9)",
+          "oklch(60.7% 0.0164 253.9)",
+          "oklch(72.1% 0.0145 253.9)",
+          "oklch(83.6% 0.0105 253.9)",
+          "oklch(95.0% 0.0042 253.9)"
+        ]
+      },
+      "panel-ink-soft": {
+        "role": "neutral",
+        "displayName": "Panel Ink Soft",
+        "canonical": "#a8b1bc",
+        "tonalRamp": [
+          "oklch(15.0% 0.0047 253.4)",
+          "oklch(26.4% 0.0118 253.4)",
+          "oklch(37.9% 0.0164 253.4)",
+          "oklch(49.3% 0.0185 253.4)",
+          "oklch(60.7% 0.0185 253.4)",
+          "oklch(72.1% 0.0164 253.4)",
+          "oklch(83.6% 0.0118 253.4)",
+          "oklch(95.0% 0.0047 253.4)"
+        ]
+      },
+      "panel-ink-dim": {
+        "role": "neutral",
+        "displayName": "Panel Ink Dim",
+        "canonical": "#9aa0a6",
+        "tonalRamp": [
+          "oklch(15.0% 0.0028 248.0)",
+          "oklch(26.4% 0.0070 248.0)",
+          "oklch(37.9% 0.0097 248.0)",
+          "oklch(49.3% 0.0110 248.0)",
+          "oklch(60.7% 0.0110 248.0)",
+          "oklch(72.1% 0.0097 248.0)",
+          "oklch(83.6% 0.0070 248.0)",
+          "oklch(95.0% 0.0028 248.0)"
+        ]
+      },
+      "lime-deep": {
+        "role": "primary",
+        "displayName": "Lime Deep",
+        "canonical": "#7f9c12",
+        "tonalRamp": [
+          "oklch(15.0% 0.0381 122.2)",
+          "oklch(26.4% 0.0964 122.2)",
+          "oklch(37.9% 0.1333 122.2)",
+          "oklch(49.3% 0.1505 122.2)",
+          "oklch(60.7% 0.1505 122.2)",
+          "oklch(72.1% 0.1333 122.2)",
+          "oklch(83.6% 0.0964 122.2)",
+          "oklch(95.0% 0.0381 122.2)"
+        ]
+      },
+      "warm-grey": {
+        "role": "secondary",
+        "displayName": "Warm Grey",
+        "canonical": "#b0a99b",
+        "tonalRamp": [
+          "oklch(15.0% 0.0053 84.6)",
+          "oklch(26.4% 0.0135 84.6)",
+          "oklch(37.9% 0.0186 84.6)",
+          "oklch(49.3% 0.0210 84.6)",
+          "oklch(60.7% 0.0210 84.6)",
+          "oklch(72.1% 0.0186 84.6)",
+          "oklch(83.6% 0.0135 84.6)",
+          "oklch(95.0% 0.0053 84.6)"
+        ]
+      },
+      "slate-bar": {
+        "role": "neutral",
+        "displayName": "Slate Bar",
+        "canonical": "#262b33",
+        "tonalRamp": [
+          "oklch(15.0% 0.0041 259.8)",
+          "oklch(26.4% 0.0103 259.8)",
+          "oklch(37.9% 0.0142 259.8)",
+          "oklch(49.3% 0.0161 259.8)",
+          "oklch(60.7% 0.0161 259.8)",
+          "oklch(72.1% 0.0142 259.8)",
+          "oklch(83.6% 0.0103 259.8)",
+          "oklch(95.0% 0.0041 259.8)"
+        ]
+      },
+      "lime-signal": {
+        "role": "primary",
+        "displayName": "Lime Signal",
+        "canonical": "#c9f31d",
+        "tonalRamp": [
+          "oklch(15.0% 0.0533 121.6)",
+          "oklch(26.4% 0.1346 121.6)",
+          "oklch(37.9% 0.1861 121.6)",
+          "oklch(49.3% 0.2101 121.6)",
+          "oklch(60.7% 0.2101 121.6)",
+          "oklch(72.1% 0.1861 121.6)",
+          "oklch(83.6% 0.1346 121.6)",
+          "oklch(95.0% 0.0533 121.6)"
+        ]
+      },
+      "alarm-red": {
+        "role": "secondary",
+        "displayName": "Alarm Red",
+        "canonical": "#ff3b30",
+        "tonalRamp": [
+          "oklch(15.0% 0.0580 28.7)",
+          "oklch(26.4% 0.1467 28.7)",
+          "oklch(37.9% 0.2027 28.7)",
+          "oklch(49.3% 0.2289 28.7)",
+          "oklch(60.7% 0.2289 28.7)",
+          "oklch(72.1% 0.2027 28.7)",
+          "oklch(83.6% 0.1467 28.7)",
+          "oklch(95.0% 0.0580 28.7)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "wordmark": {
+        "displayName": "Wordmark Serif",
+        "purpose": "The single hero wordmark only. Unthemed on purpose; never reuse for headings."
+      },
+      "display": {
+        "displayName": "Space Grotesk Display",
+        "purpose": "Section statements, figure values, sheet titles. On section 2 this role is 3D geometry only."
+      },
+      "body": {
+        "displayName": "Inter Body",
+        "purpose": "Prose, evidence copy, panel bodies. 42ch in the plate, 65-75ch elsewhere."
+      },
+      "label": {
+        "displayName": "Mono Label",
+        "purpose": "Eyebrows, sources, part ids, units, rail ticks. Uppercase, 0.18em."
+      }
+    },
+    "shadows": [
+      {
+        "name": "accent-glow",
+        "value": "0 0 12px #c9f31d",
+        "purpose": "Cue dot and status chip. Zero offset: marks a live element, never imitates depth."
+      },
+      {
+        "name": "accent-glow-tight",
+        "value": "0 0 10px #c9f31d",
+        "purpose": "Smaller live markers inside a scene panel."
+      },
+      {
+        "name": "rail-glow",
+        "value": "0 0 8px rgba(127, 156, 18, 0.45)",
+        "purpose": "The plate's plotter rail tick, the paper-safe lime bloom."
+      },
+      {
+        "name": "sheet-lift",
+        "value": "0 30px 70px rgba(0, 0, 0, 0.45)",
+        "purpose": "Chapter sheet only, while it is pulled away between sections 2 and 3."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Arrival and reveal easing in DOM."
+      },
+      {
+        "name": "ease-in-out-quart",
+        "value": "cubic-bezier(0.76, 0, 0.24, 1)",
+        "purpose": "Two-way transitions that must read the same both directions."
+      },
+      {
+        "name": "scroll-spring",
+        "value": "a = w^2(target - x) - 2*zeta*w*v, zeta = 1, w = 13, semi-implicit sub-steps",
+        "purpose": "Critically damped spring over page progress; ~350 ms settle per wheel detent, identical at 60 and 144 Hz."
+      },
+      {
+        "name": "ramp-quintic",
+        "value": "Perlin smootherstep (6t^5 - 15t^4 + 10t^3)",
+        "purpose": "Every scroll ramp. Zero slope and zero curvature at both ends, so cuts never step."
+      },
+      {
+        "name": "dur-fast",
+        "value": "0.25s",
+        "purpose": "Hover, focus, small state changes."
+      },
+      {
+        "name": "dur-base",
+        "value": "0.5s",
+        "purpose": "Panel open, copy reveal."
+      },
+      {
+        "name": "dur-slow",
+        "value": "1.2s",
+        "purpose": "Section-scale reveals that are not scroll-driven."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "aspect-wide",
+        "value": "1.05 aspect-ratio",
+        "purpose": "Above: street left, one column right. Below: column re-centres, street drops behind the copy."
+      },
+      {
+        "name": "frame-min",
+        "value": "1440x900",
+        "purpose": "Reference frame; layout is authored as fractions of the stage."
+      },
+      {
+        "name": "frame-narrow",
+        "value": "390x844",
+        "purpose": "Mobile reference frame."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Evidence Figure",
+      "kind": "custom",
+      "refersTo": "figure-value",
+      "description": "One number on the evidence plate: value, unit, label, note. Placed individually, never in a card.",
+      "html": "<div class=\"ds-figure\"><span class=\"ds-figure-value\">8<span class=\"ds-figure-unit\">s</span></span><span class=\"ds-figure-label\">to unconsciousness</span><span class=\"ds-figure-note\">Smoke incapacitates in about eight seconds.</span></div>",
+      "css": ".ds-figure{display:flex;flex-direction:column;gap:.35rem;padding:1.1rem 0 1.2rem;border-top:1px solid rgba(20,22,26,.14);background:transparent;color:#22262c;font-family:'Inter Variable',Inter,system-ui,sans-serif}.ds-figure-value{font-family:'Space Grotesk Variable',system-ui,sans-serif;font-weight:500;font-size:clamp(2rem,1.4rem+2.6vw,4rem);line-height:.85;letter-spacing:-.02em;color:#14161a;font-variant-numeric:tabular-nums}.ds-figure-unit{margin-left:.15em;font-family:'JetBrains Mono',ui-monospace,Consolas,monospace;font-size:.32em;letter-spacing:.06em;vertical-align:.35em;color:#5b6068}.ds-figure-label{font-family:'JetBrains Mono',ui-monospace,Consolas,monospace;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:#5b6068}.ds-figure-note{max-width:34ch;font-size:.92rem;line-height:1.45;color:#22262c}"
+    },
+    {
+      "name": "Race Bar",
+      "kind": "custom",
+      "refersTo": "evidence-plate",
+      "description": "Three rows on one 0-60 s scale: SafeSix, Smoke, Traditional. The only chart in the system.",
+      "html": "<div class=\"ds-race\"><div class=\"ds-race-row\"><span class=\"ds-race-name\">SafeSix</span><span class=\"ds-race-track\"><i style=\"width:10%\"></i></span></div><div class=\"ds-race-row\"><span class=\"ds-race-name\">Smoke</span><span class=\"ds-race-track\"><i style=\"width:13%\" class=\"is-alert\"></i></span></div><div class=\"ds-race-row\"><span class=\"ds-race-name\">Traditional</span><span class=\"ds-race-track\"><i style=\"width:100%\" class=\"is-dim\"></i></span></div></div>",
+      "css": ".ds-race{display:grid;gap:.5rem;font-family:'JetBrains Mono',ui-monospace,Consolas,monospace;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:#5b6068}.ds-race-row{display:grid;grid-template-columns:8.5rem 1fr;align-items:center;gap:.9rem}.ds-race-track{height:6px;background:rgba(20,22,26,.10)}.ds-race-track i{display:block;height:100%;background:#14161a}.ds-race-track i.is-alert{background:#ff3b30}.ds-race-track i.is-dim{background:rgba(20,22,26,.28)}"
+    },
+    {
+      "name": "Plate Eyebrow",
+      "kind": "custom",
+      "refersTo": "plate-eyebrow",
+      "description": "Mono annotation that heads a sheet block. Uppercase, wide tracking, graphite.",
+      "html": "<p class=\"ds-eyebrow\">01 / The evidence</p>",
+      "css": ".ds-eyebrow{margin:0;font-family:'JetBrains Mono',ui-monospace,Consolas,monospace;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:#5b6068}"
+    },
+    {
+      "name": "Group Panel",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "One teardown system: number and chapter as a mono kicker, the system's name, a paragraph on what it is and what may be claimed, then Parts and Evidence rows.",
+      "html": "<aside class=\"ds-group\"><header><span class=\"ds-group-kicker\">02 — Teardown</span><button class=\"ds-group-close\">Close</button></header><h3 class=\"ds-group-name\">Filtration</h3><p class=\"ds-group-body\">Two cartridges, each a stack of eight parts. The cartridge lifts out for replacement, and the expiry reminder lives in the electronics rather than on the part.</p><dl class=\"ds-group-meta\"><div><dt>Parts</dt><dd>16 parts — two removable cartridges, eight layers each</dd></div><div><dt>Evidence</dt><dd>Housing, rim and grille: original BSS CAD · media layers: illustrative reconstruction</dd></div></dl></aside>",
+      "css": ".ds-group{display:grid;gap:0;max-width:30rem;padding:1.15rem 1.25rem 1.35rem;border:1px solid rgba(238,241,244,.12);background:rgba(10,13,17,.82);color:#eef1f4;font-family:'Inter Variable',Inter,system-ui,sans-serif}.ds-group header{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-bottom:.8rem;border-bottom:1px solid rgba(238,241,244,.12)}.ds-group-kicker{font-family:'JetBrains Mono',ui-monospace,Consolas,monospace;font-size:.6875rem;letter-spacing:.16em;text-transform:uppercase;color:#8f98a3}.ds-group-close{appearance:none;border:0;background:none;font-family:'JetBrains Mono',ui-monospace,Consolas,monospace;font-size:.6875rem;letter-spacing:.16em;text-transform:uppercase;color:#b9c1cb;cursor:pointer}.ds-group-close:hover{color:#c9f31d}.ds-group-name{margin:.9rem 0 0;font-family:'Space Grotesk Variable',system-ui,sans-serif;font-weight:500;font-size:clamp(1.25rem,1.8vw,1.6rem);line-height:1.1;letter-spacing:-.02em}.ds-group-body{margin:.35rem 0 0;font-size:.8125rem;line-height:1.5;color:#a8b1bc}.ds-group-meta{display:grid;gap:.55rem;margin:1.1rem 0 0;padding-top:.9rem;border-top:1px solid rgba(238,241,244,.12)}.ds-group-meta div{display:grid;grid-template-columns:4.6rem 1fr;gap:.7rem;align-items:baseline}.ds-group-meta dt{font-family:'JetBrains Mono',ui-monospace,Consolas,monospace;font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:#8f98a3}.ds-group-meta dd{margin:0;font-size:.72rem;line-height:1.4;color:#b9c1cb}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Evidence Sheet",
+    "overview": "The page is a filed drawing of the product's case, moved through two states. It opens as smoke over a burning street - near-black, no chrome, one wordmark - and then the studio arrives as a lit paper sheet rising from the bottom of the frame, gridded, warm toward the back, with isometric type standing on it and the numbers placed like annotations. The third act is the same sheet at night: a near-black drafting table with a cold hairline grid and the mask taken apart on it. The aesthetic philosophy is documentary, not promotional: the site behaves like a submission document with a physics engine. Nothing is boxed that could be placed; nothing is faded that could be revealed; the type is often real 3D geometry so that the words participate in the scene they describe. Depth is light, occlusion and material, not shadow: the DOM carries exactly two shadows, an accent glow that marks a live element and the chapter sheet's lift as it is pulled away.",
+    "keyCharacteristics": [
+      "Two palettes, one page: smoked black for the hazard, paper white for the argument, meeting only in a masked sweep.",
+      "Procedural everything: street, fire, smoke, grid, extrusion - geometry in one studio grey instead of photography.",
+      "One accent, used as a signal (lime), never as a type colour.",
+      "Data as artefacts: figures placed individually at four sizes with hairline rules, no cards, no panels, no chart furniture.",
+      "Motion is scroll, and scroll is the reader's: no locks, no snap, no smooth-scroll library."
+    ],
+    "rules": [
+      {
+        "name": "The Two Worlds Rule",
+        "section": "colors",
+        "body": "Act 1 is near-black and smoked; act 2 is paper white with graphite type and one fire. They never crossfade across the whole frame - the room is masked and rises behind a lit seam, so no frame is ever one flat colour."
+      },
+      {
+        "name": "The Signal Rarity Rule",
+        "section": "colors",
+        "body": "Lime marks state (hover, selection, the sensor), never voice. No accent colour may appear in a letterform, a body-copy span, or a plate border."
+      },
+      {
+        "name": "The Two Shadows Rule",
+        "section": "elevation",
+        "body": "A shadow either glows from a point (zero offset, accent) or lifts a sheet off the page (offset, black). Anything else - ambient card shadows, soft elevation halos, drop shadows on type - does not belong to this system."
+      },
+      {
+        "name": "The Scene Colour Rule",
+        "section": "colors",
+        "body": "Procedural fire, smoke, sky and glass colours live in src/three/ and are lighting, not palette. They never travel into DOM, and no DOM token may be used to tint a flame."
+      },
+      {
+        "name": "The Three Sizes of One Figure Rule",
+        "section": "typography",
+        "body": "In the evidence plate, each of the four figures is placed and animated on its own at its own size. No uniform grid of equal-weight stats."
+      }
+    ],
+    "dos": [
+      "Do keep act 1 near-black and act 2 paper, and let them meet only in the masked sweep with its 14 % feather.",
+      "Do place content on the sheet with hairline rules and measured fractions.",
+      "Do use real DOM for anything a reader may need to read carefully (body copy, figures, sources, labels); reserve 3D type for statements.",
+      "Do derive every animated value from one scroll progress number, so scrolling back unwinds it exactly.",
+      "Do park an inactive scene only after the animation that belongs to it has finished.",
+      "Do state the team's own figures as the team's own, and leave a banned claim out entirely.",
+      "Do spread the teardown in two stages: three groups by scroll, one group's internals by hover, and never all three open at once."
+    ],
+    "donts": [
+      "Don't fade between the two worlds; the room is a mask on a layer, never an opacity wash over the whole frame.",
+      "Don't put an accent colour inside letterforms, and don't use accent for anything but state.",
+      "Don't add cards, bordered boxes, or chart furniture around content that can be placed.",
+      "Don't add commerce: no price badge, no cart, no scarcity language, no certification badge.",
+      "Don't smooth-scroll, snap, lock, or write scrollTop - the page position is the browser's.",
+      "Don't publish a protection, filtration, sensing or certification claim, or any figure marked [X] in docs/CONTENT.md.",
+      "Don't put a parts list or 47 labels in the teardown; three named systems are the index."
+    ]
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-color",
+        "value": "*",
+        "files": [
+          "src/lib/modelParts.js"
+        ],
+        "createdAt": "2026-12-09T04:06:40.531Z",
+        "reason": "3D part material map (CAD ids), deliberately outside the token scale"
+      },
+      {
+        "rule": "design-system-color",
+        "value": "*",
+        "files": [
+          "src/three/**"
+        ],
+        "createdAt": "2026-12-09T04:07:51.928Z",
+        "reason": "Procedural scene lighting (fire, smoke, sky, glass), documented in DESIGN.md The Scene Colour Rule"
+      },
+      {
+        "rule": "design-system-font-size",
+        "value": "*",
+        "files": [
+          "src/styles/sections.css"
+        ],
+        "createdAt": "2026-12-09T04:08:00.586Z",
+        "reason": "Per-section fluid clamps, documented under DESIGN.md The Local Display Rule"
+      },
+      {
+        "rule": "design-system-color",
+        "value": "#000",
+        "files": [
+          "src/styles/sections.css"
+        ],
+        "createdAt": "2026-12-09T04:09:01.505Z",
+        "reason": "Mask gradients use #000 as alpha, not paint"
+      },
+      {
+        "rule": "design-system-color",
+        "value": "*",
+        "files": [
+          "src/lib/studioModel.js"
+        ],
+        "createdAt": "2026-12-09T05:24:15.845Z",
+        "reason": "Object material map (pack material names), documented in DESIGN.md The Material Map Rule"
+      }
+    ]
+  }
+}
