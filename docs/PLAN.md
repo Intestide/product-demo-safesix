@@ -88,10 +88,17 @@ or motion the ramp does not drive.
 | 02 | 3D extruded type + a live fire | paper |
 | 03 | the exploded mask (its own canvas, its own scroll ramp) | night |
 | 04 | a particle field that straightens | night |
-| 05 | an SVG route schematic over a floor stack | paper |
-| 06 | a ruled ledger | night |
-| 07 | a price sheet and an adoption table | paper |
-| 08 | a list of names on one rule | night |
+| 05 | a route schematic that draws itself down three floors (pinned, scroll-driven) | paper |
+| 06 | a ruled ledger whose figures count in (pinned, scroll-driven) | night |
+| 07 | bars that fill to their price / adoption share (pinned, scroll-driven) | paper |
+| 08 | five names arriving one after another | night |
+
+Sections 05–07 are pinned: the section is 2–3 viewports tall, the stage is
+`position: sticky` at 100svh, and `ScrollDirector` writes the scroll progress
+to `--p` on the stage. Every animated value in them is a function of that one
+number, so the animation scrubs backwards as cleanly as forwards. Section 08 is
+one screen and plays its stagger once. Below 900px the pinned stages unpin and
+flow, because a fixed-height box cannot hold the content on a phone.
 
 **Transitions.** No wipes, no curtains. A section ends on its own rule and the
 next starts on the same grid; the ground flips with the section edge. The one

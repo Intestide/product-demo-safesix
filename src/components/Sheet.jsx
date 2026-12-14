@@ -1,43 +1,75 @@
 import { useEffect, useRef } from 'react'
+import { ScrollDirector } from '@/lib/scrollDirector'
 
 /**
- * A plain section of the sheet: heading block, body, and a reveal.
+ * A section of the sheet.
  *
- * Sections 05–08 are read, not performed — no canvas, no 3D, no scroll ramp.
- * Each sizes to its content (the global `section { height: 100svh }` rule is
- * overridden in CSS) and reveals its instrument once, when a third of it is on
- * screen: one class flip on the section, everything else is CSS transitions.
- * Nothing here reacts to scroll position, so a section can never move a
- * neighbour.
+ * Two shapes, one component:
+ *
+ *  - flat (`size` = 1) — the section is one screen. `Sheet` flips `is-in` on it
+ *    the first time a third of it is on screen and CSS plays the arrival.
+ *  - pinned (`size` > 1) — the section is `size` viewports tall with a sticky
+ *    one-screen stage inside. `ScrollDirector` writes the section's scroll
+ *    progress to `--p` on the stage once per frame; the section's instrument is
+ *    a pure function of that number, so the animation can be scrubbed backwards
+ *    and forwards and always agrees with the scrollbar.
+ *
+ * In both cases the rendered default is the finished state, and every hidden
+ * state is gated behind `is-live`, which is added here before the first frame.
  */
-export default function Sheet({ id, variant = 'paper', eyebrow, title, lead, children }) {
+export default function Sheet({ id, variant = 'paper', eyebrow, title, lead, children, size = 1, onProgress }) {
   const sectionRef = useRef(null)
+  const stageRef = useRef(null)
+  const callback = useRef(onProgress)
+  callback.current = onProgress
+
+  const pinned = size > 1
 
   useEffect(() => {
     const section = sectionRef.current
-    if (!section) return undefined
-    if (typeof IntersectionObserver === 'undefined') {
-      section.classList.add('is-in')
-      return undefined
-    }
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-in')
-            observer.disconnect()
+    const stage = stageRef.current
+    if (!section || !stage) return undefined
+
+    section.classList.add('is-live')
+
+    if (!pinned) {
+      if (typeof IntersectionObserver === 'undefined') {
+        section.classList.add('is-in')
+        return undefined
+      }
+      const observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-in')
+              observer.disconnect()
+            }
           }
-        }
-      },
-      { threshold: 0.28 },
-    )
-    observer.observe(section)
-    return () => observer.disconnect()
-  }, [])
+        },
+        { threshold: 0.28 },
+      )
+      observer.observe(section)
+      return () => observer.disconnect()
+    }
+
+    const publish = (p) => {
+      stage.style.setProperty('--p', p.toFixed(4))
+      callback.current?.(p)
+    }
+
+    const director = new ScrollDirector({ section, onProgress: publish })
+    publish(director.progress)
+    return () => director.destroy()
+  }, [pinned])
 
   return (
-    <section ref={sectionRef} className={`sheet sheet--${variant}`} id={id}>
-      <div className="sheet__stage">
+    <section
+      ref={sectionRef}
+      className={`sheet sheet--${variant}${pinned ? ' sheet--tall' : ''}`}
+      id={id}
+      style={pinned ? { '--size': size } : undefined}
+    >
+      <div ref={stageRef} className="sheet__stage">
         <header className="sheet__head">
           <p className="eyebrow">{eyebrow}</p>
           <h2 className="sheet__title">{title}</h2>

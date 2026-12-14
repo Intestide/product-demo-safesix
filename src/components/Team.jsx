@@ -2,15 +2,16 @@ import Sheet from '@/components/Sheet.jsx'
 import { teamCopy } from '@/content'
 
 /**
- * Section 08 — team and next step. Five names on one rule, three facts, one
- * sentence about what happens next, and the sign.
+ * Section 08 — team and next step. Flat, one screen: five names arrive one
+ * after another (a list appearing as a list), then the facts, the milestone
+ * and the sign.
  */
 export default function Team() {
   return (
     <Sheet id="team" variant="night" eyebrow={teamCopy.eyebrow} title={teamCopy.title}>
       <ul className="team">
-        {teamCopy.people.map((person) => (
-          <li key={person.name} className="team__person">
+        {teamCopy.people.map((person, i) => (
+          <li key={person.name} className="team__person" style={{ '--i': i }}>
             <span className="team__name">{person.name}</span>
             <span className="team__role">{person.role}</span>
             <span className="team__area">{person.area}</span>
