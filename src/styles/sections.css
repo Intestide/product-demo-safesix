@@ -128,7 +128,7 @@ body.is-hovering-product .smoke-screen__canvas {
   /* Paper, not white-on-paint: the canvas clears to the same value, so this is
      invisible unless the WebGL context is lost — in which case the room reads
      as an empty sheet instead of a black screen. */
-  background: #f8f6f1;
+  background: #FFFDF8;
 }
 
 .room-canvas canvas {
@@ -193,7 +193,7 @@ html.is-room .cursor-follower {
   right: 3%;
   padding-left: 1.15rem;
   pointer-events: none;
-  color: #14161a;
+  color: #101C35;
   --h: var(--head, 0);
   --rc2: var(--rc, 0);
   /* The sheet's own structure — rules, tracks, the rail — arrives with the
@@ -216,7 +216,7 @@ html.is-room .cursor-follower {
   top: 0;
   bottom: 0;
   width: 1px;
-  background: rgba(20, 22, 26, 0.12);
+  background: rgba(16, 28, 53, 0.14);
   opacity: var(--form);
 }
 
@@ -226,8 +226,8 @@ html.is-room .cursor-follower {
   top: calc(var(--h) * 100%);
   width: 7px;
   height: 1px;
-  background: #7f9c12;
-  box-shadow: 0 0 8px rgba(127, 156, 18, 0.45);
+  background: #BC202A;
+  box-shadow: 0 0 8px rgba(255, 212, 84, 0.45);
 }
 
 /* Blocks ------------------------------------------------------------------ */
@@ -253,7 +253,7 @@ html.is-room .cursor-follower {
   font-size: 0.7rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: #5b6068;
+  color: #5A6A82;
 }
 
 .plate__lede {
@@ -261,7 +261,7 @@ html.is-room .cursor-follower {
   max-width: 42ch;
   font-size: 0.92rem;
   line-height: 1.45;
-  color: #22262c;
+  color: #1C2B46;
   text-wrap: pretty;
   /* The line arrives left to right: the head is a pen, so the copy is written
      rather than faded. */
@@ -294,7 +294,7 @@ html.is-room .cursor-follower {
   right: 0;
   bottom: 0;
   height: 1px;
-  background: rgba(20, 22, 26, 0.16);
+  background: rgba(16, 28, 53, 0.16);
   transform: scaleX(var(--form));
   transform-origin: left center;
 }
@@ -306,7 +306,7 @@ html.is-room .cursor-follower {
   right: 0;
   bottom: 0;
   width: 1px;
-  background: rgba(20, 22, 26, 0.16);
+  background: rgba(16, 28, 53, 0.16);
   transform: scaleY(var(--form));
   transform-origin: top center;
 }
@@ -316,10 +316,10 @@ html.is-room .cursor-follower {
 }
 
 .figure:nth-child(-n + 2) {
-  border-top: 1px solid rgba(20, 22, 26, 0.16);
+  border-top: 1px solid rgba(16, 28, 53, 0.16);
   border-image: linear-gradient(
       to right,
-      rgba(20, 22, 26, 0.16) calc(var(--form) * 100%),
+      rgba(16, 28, 53, 0.16) calc(var(--form) * 100%),
       transparent calc(var(--form) * 100%)
     )
     1;
@@ -346,7 +346,7 @@ html.is-room .cursor-follower {
   font-weight: 500;
   letter-spacing: -0.035em;
   font-variant-numeric: tabular-nums;
-  color: #101215;
+  color: #0C1627;
   transform: translateY(calc((1 - var(--in)) * 104%));
 }
 
@@ -354,7 +354,7 @@ html.is-room .cursor-follower {
   font-family: var(--font-mono);
   font-size: 0.85rem;
   letter-spacing: 0.03em;
-  color: #6b7078;
+  color: #66768E;
   /* Hidden until the cell is being measured: an orphan "s" on a blank sheet is
      the one thing that gives the empty state away. */
   opacity: var(--in);
@@ -366,7 +366,7 @@ html.is-room .cursor-follower {
   max-width: 22ch;
   font-size: 0.86rem;
   line-height: 1.35;
-  color: #22262c;
+  color: #1C2B46;
   opacity: var(--in);
 }
 
@@ -375,11 +375,11 @@ html.is-room .cursor-follower {
   margin-top: 0.25rem;
   max-width: 30ch;
   font-family: var(--font-mono);
-  /* 0.64rem of #767b82 measured 10.2px at 3.95:1 — under AA for body text. */
+  /* 0.64rem of #66768E measured 10.2px at 3.95:1 — under AA for body text. */
   font-size: 0.7rem;
   line-height: 1.45;
   letter-spacing: 0.01em;
-  color: #5f646c;
+  color: #5E6E86;
   opacity: var(--in);
 }
 
@@ -397,7 +397,7 @@ html.is-room .cursor-follower {
   font-size: 0.7rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #5b6068;
+  color: #5A6A82;
   opacity: var(--in);
 }
 
@@ -421,37 +421,37 @@ html.is-room .cursor-follower {
 }
 
 .race__label {
-  color: #2c3037;
+  color: #22314D;
 }
 
 .race__track {
   position: relative;
   height: 8px;
-  background: rgba(20, 22, 26, 0.09);
+  background: rgba(16, 28, 53, 0.09);
   opacity: var(--form);
 }
 
 .race__bar {
   position: absolute;
   inset: 0;
-  background: #262b33;
+  background: #14223C;
   transform-origin: left center;
   transform: scaleX(calc(var(--w) * var(--in)));
 }
 
 .race__row--accent .race__bar {
-  background: #7f9c12;
+  background: #BC202A;
 }
 
 .race__row--muted .race__bar {
   /* #b0a99b measured 1.9:1 on the paper — a bar you cannot see is not a bar.
      Warm grey, one step down: still quieter than the black, still readable. */
-  background: #8f887a;
+  background: #C7BFAC;
 }
 
 .race__value {
   text-align: right;
-  color: #6b7078;
+  color: #66768E;
   font-variant-numeric: tabular-nums;
 }
 
@@ -462,7 +462,7 @@ html.is-room .cursor-follower {
   font-family: var(--font-mono);
   /* The axis is read as a scale, so it has to clear AA like any other label. */
   font-size: 0.64rem;
-  color: #6b7078;
+  color: #66768E;
   font-variant-numeric: tabular-nums;
   opacity: var(--in);
 }
@@ -472,12 +472,12 @@ html.is-room .cursor-follower {
   margin-top: 0.7rem;
   padding-top: 0.5rem;
   max-width: 56ch;
-  border-top: 1px solid rgba(20, 22, 26, 0.14);
+  border-top: 1px solid rgba(16, 28, 53, 0.14);
   font-family: var(--font-mono);
   font-size: 0.66rem;
   line-height: 1.5;
   letter-spacing: 0.01em;
-  color: #5f646c;
+  color: #5E6E86;
   opacity: var(--in);
 }
 
@@ -598,7 +598,7 @@ html.is-room .cursor-follower {
   width: 30px;
   height: 30px;
   margin: -15px 0 0 -15px;
-  border: 1px solid rgba(201, 243, 29, 0.5);
+  border: 1px solid rgba(255, 212, 84, 0.5);
 }
 
 @media (pointer: coarse) {
@@ -654,8 +654,8 @@ html.is-room .cursor-follower {
      time, and the assembly keeps turning the whole way. */
   height: 900svh;
   overflow: clip;
-  background: #08090b;
-  color: #eef1f4;
+  background: #101C35;
+  color: #EEF1F6;
 }
 
 .showcase__stage {
@@ -664,7 +664,7 @@ html.is-room .cursor-follower {
   height: 100svh;
   min-height: 560px;
   overflow: hidden;
-  background: #08090b;
+  background: #101C35;
   color-scheme: dark;
 }
 
@@ -699,8 +699,8 @@ html.is-room .cursor-follower {
   inset: 0;
   z-index: 0;
   overflow: hidden;
-  background: #f8f6f1;
-  color: #14161a;
+  background: #FFFDF8;
+  color: #101C35;
   will-change: transform;
   /* 0 at rest, 1 when fully pulled away: `--lift` is written per frame. The
      small turn is what makes it read as a sheet being pulled, not as a wipe.
@@ -720,8 +720,8 @@ html.is-room .cursor-follower {
   /* The room's grid, one step lighter — the same paper, drawn on. Masked away
      at the middle so it never runs through the model. */
   background-image:
-    linear-gradient(to right, rgba(20, 22, 26, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(20, 22, 26, 0.06) 1px, transparent 1px);
+    linear-gradient(to right, rgba(16, 28, 53, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 28, 53, 0.06) 1px, transparent 1px);
   background-size: 25% 25%;
   background-position: -1px -1px;
   -webkit-mask-image: radial-gradient(ellipse at 58% 44%, transparent 18%, #000 76%);
@@ -739,7 +739,7 @@ html.is-room .cursor-follower {
 .showcase__mark::after {
   content: '';
   position: absolute;
-  background: rgba(20, 22, 26, 0.4);
+  background: rgba(16, 28, 53, 0.4);
 }
 
 .showcase__mark::before {
@@ -793,7 +793,7 @@ html.is-room .cursor-follower {
   font-weight: 500;
   line-height: 0.78;
   letter-spacing: -0.05em;
-  color: #14161a;
+  color: #101C35;
 }
 
 .showcase__sheet-title {
@@ -808,7 +808,7 @@ html.is-room .cursor-follower {
   font-size: var(--text-xs);
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #6b7078;
+  color: #66768E;
 }
 
 .showcase__sheet-figure {
@@ -820,7 +820,7 @@ html.is-room .cursor-follower {
   font-size: 0.68rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #7a828a;
+  color: #93A2B8;
 }
 
 /* Copy ------------------------------------------------------------------- */
@@ -839,24 +839,24 @@ html.is-room .cursor-follower {
 }
 
 .showcase__intro .eyebrow {
-  color: #8f98a3;
+  color: #93A2B8;
 }
 
 .showcase__title {
   margin-top: 0.9rem;
-  font-size: clamp(1.9rem, 4.2vw, 3.4rem);
+  font-size: clamp(1.7rem, 3.4vw, 2.75rem);
   font-weight: 500;
   line-height: 0.98;
   letter-spacing: -0.03em;
-  text-wrap: balance;
-  color: #eef1f4;
+  white-space: nowrap;
+  color: #EEF1F6;
 }
 
 .showcase__lead {
   margin-top: 0.9rem;
   font-size: var(--text-sm);
   line-height: 1.55;
-  color: #98a1ac;
+  color: #98A5B8;
   text-wrap: pretty;
 }
 
@@ -873,7 +873,7 @@ html.is-room .cursor-follower {
   font-size: 0.68rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #7a828a;
+  color: #93A2B8;
 }
 
 .showcase__index li {
@@ -884,13 +884,13 @@ html.is-room .cursor-follower {
 }
 
 .showcase__index li span {
-  color: #5b6068;
+  color: #5A6A82;
   font-variant-numeric: tabular-nums;
 }
 
 /* The system the reader is on, and the ones dimmed while a panel is open. */
 .showcase__index li[data-state='open'] {
-  color: #eef1f4;
+  color: #EEF1F6;
 }
 
 .showcase__index li[data-state='open'] span {
@@ -898,7 +898,7 @@ html.is-room .cursor-follower {
 }
 
 .showcase__index li[data-state='idle'] {
-  color: #5b6068;
+  color: #5A6A82;
 }
 
 /* The affordance: one line, bottom left, with the live dot the rest of the page
@@ -916,7 +916,7 @@ html.is-room .cursor-follower {
   font-size: var(--text-xs);
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: #8f98a3;
+  color: #93A2B8;
   pointer-events: none;
   /* Gated on stage one, not the sheet: the groups are only pickable once they
      have spread (`--groups` is written per frame by the section), and a hint
@@ -964,10 +964,10 @@ html.is-room .cursor-follower {
   bottom: var(--gutter);
   width: min(26rem, 29vw);
   padding: 1.15rem 1.25rem 1.35rem;
-  border: 1px solid rgba(238, 241, 244, 0.12);
-  background: rgba(10, 13, 17, 0.82);
+  border: 1px solid rgba(238, 241, 246, 0.12);
+  background: rgba(12, 22, 40, 0.86);
   backdrop-filter: blur(14px);
-  color: #eef1f4;
+  color: #EEF1F6;
   /* Not a scroll animation: opening is a discrete event, so this one gets a
      transition — and it is the only element here that closes itself. */
   opacity: 0;
@@ -990,7 +990,7 @@ html.is-room .cursor-follower {
   justify-content: space-between;
   gap: 1rem;
   padding-bottom: 0.8rem;
-  border-bottom: 1px solid rgba(238, 241, 244, 0.12);
+  border-bottom: 1px solid rgba(238, 241, 246, 0.12);
 }
 
 .part-panel__cat {
@@ -998,7 +998,7 @@ html.is-room .cursor-follower {
   font-size: var(--text-xs);
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #8f98a3;
+  color: #93A2B8;
 }
 
 .part-panel__close {
@@ -1010,7 +1010,7 @@ html.is-room .cursor-follower {
   font-size: var(--text-xs);
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #b9c1cb;
+  color: #B9C4D4;
   cursor: pointer;
   transition: color 0.2s var(--ease-out-expo);
 }
@@ -1049,7 +1049,7 @@ html.is-room .cursor-follower {
   margin-top: 0.35rem;
   font-size: var(--text-sm);
   line-height: 1.45;
-  color: #a8b1bc;
+  color: #A9B6C8;
 }
 
 /* The record: what the part is evidenced by, and where it came from. A
@@ -1060,7 +1060,7 @@ html.is-room .cursor-follower {
   gap: 0.55rem;
   margin: 1.1rem 0 0;
   padding-top: 0.9rem;
-  border-top: 1px solid rgba(238, 241, 244, 0.12);
+  border-top: 1px solid rgba(238, 241, 246, 0.12);
 }
 
 .part-panel__meta div {
@@ -1075,14 +1075,14 @@ html.is-room .cursor-follower {
   font-size: 0.62rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #8f98a3;
+  color: #93A2B8;
 }
 
 .part-panel__meta dd {
   margin: 0;
   font-size: 0.72rem;
   line-height: 1.4;
-  color: #b9c1cb;
+  color: #B9C4D4;
   text-wrap: pretty;
   /* Sources are URLs and CAD file names; they have to break rather than
      widen the panel. */
@@ -1129,7 +1129,7 @@ html.is-room .cursor-follower {
   /* Long: the field has to be seen swirling before it is seen straightening,
      and the type needs room to arrive after it has. */
   height: 360svh;
-  background: #07080a;
+  background: #0C1628;
 }
 
 .threshold__stage {
@@ -1146,7 +1146,7 @@ html.is-room .cursor-follower {
   inset: 0;
   z-index: 0;
   background:
-    radial-gradient(ellipse 60% 42% at 52% 54%, rgba(201, 243, 29, 0.07), transparent 70%),
+    radial-gradient(ellipse 60% 42% at 52% 54%, rgba(255, 212, 84, 0.07), transparent 70%),
     radial-gradient(ellipse 80% 55% at 50% 108%, rgba(255, 255, 255, 0.06), transparent 72%);
   pointer-events: none;
 }
@@ -1175,7 +1175,7 @@ html.is-room .cursor-follower {
   font-weight: 500;
   line-height: 0.94;
   letter-spacing: -0.04em;
-  color: #f2f4f6;
+  color: #EEF1F6;
   margin: 0.6rem 0 1.4rem;
 }
 
@@ -1205,7 +1205,7 @@ html.is-room .cursor-follower {
   font-family: var(--font-sans);
   font-size: var(--text-sm);
   line-height: 1.55;
-  color: rgba(242, 244, 246, 0.56);
+  color: rgba(238, 241, 246, 0.56);
   max-width: 30ch;
 }
 
@@ -1228,7 +1228,7 @@ html.is-room .cursor-follower {
   align-items: baseline;
   gap: 0.2rem 0.8rem;
   padding-top: 0.7rem;
-  border-top: 1px solid rgba(242, 244, 246, 0.16);
+  border-top: 1px solid rgba(238, 241, 246, 0.16);
 }
 
 .threshold__slot-label {
@@ -1237,7 +1237,7 @@ html.is-room .cursor-follower {
   font-size: var(--text-xs);
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: rgba(242, 244, 246, 0.5);
+  color: rgba(238, 241, 246, 0.5);
 }
 
 .threshold__slot-value {
@@ -1246,7 +1246,7 @@ html.is-room .cursor-follower {
   font-family: var(--font-display);
   font-size: clamp(1.8rem, 3vw, 2.6rem);
   line-height: 1;
-  color: #f2f4f6;
+  color: #EEF1F6;
 }
 
 .threshold__slot-note {
@@ -1254,7 +1254,7 @@ html.is-room .cursor-follower {
   font-family: var(--font-mono);
   font-size: var(--text-xs);
   letter-spacing: 0.1em;
-  color: rgba(242, 244, 246, 0.3);
+  color: rgba(238, 241, 246, 0.3);
 }
 
 /* The rail: where the reader is in the straightening, without a number. Three
@@ -1276,8 +1276,8 @@ html.is-room .cursor-follower {
   background: linear-gradient(
     to bottom,
     transparent,
-    rgba(242, 244, 246, 0.32) 22%,
-    rgba(242, 244, 246, 0.32) 78%,
+    rgba(238, 241, 246, 0.32) 22%,
+    rgba(238, 241, 246, 0.32) 78%,
     transparent
   );
 }
@@ -1286,7 +1286,7 @@ html.is-room .cursor-follower {
   position: absolute;
   left: 1px;
   height: 1px;
-  background: #c9f31d;
+  background: #FFD454;
   /* The tick starts thrown off the rail and lands on it. */
   width: calc(6px + var(--align, 0) * 10px);
   translate: calc((1 - var(--align, 0)) * 6px) 0;
@@ -1353,21 +1353,21 @@ html.is-room .cursor-follower {
 }
 
 .sheet--paper {
-  --sheet-bg: #f8f6f1;
-  --sheet-ink: #14161a;
-  --sheet-dim: rgba(20, 22, 26, 0.6);
-  --sheet-line: rgba(20, 22, 26, 0.12);
-  --sheet-rule: rgba(20, 22, 26, 0.55);
-  --sheet-accent: #6f8c0f;
+  --sheet-bg: #FFFDF8;
+  --sheet-ink: #101C35;
+  --sheet-dim: rgba(16, 28, 53, 0.62);
+  --sheet-line: rgba(16, 28, 53, 0.14);
+  --sheet-rule: rgba(16, 28, 53, 0.5);
+  --sheet-accent: #BC202A;
 }
 
 .sheet--night {
-  --sheet-bg: #08090b;
-  --sheet-ink: #eef1f4;
-  --sheet-dim: rgba(238, 241, 244, 0.56);
-  --sheet-line: rgba(255, 255, 255, 0.1);
-  --sheet-rule: rgba(255, 255, 255, 0.5);
-  --sheet-accent: #c9f31d;
+  --sheet-bg: #101C35;
+  --sheet-ink: #EEF1F6;
+  --sheet-dim: rgba(238, 241, 246, 0.62);
+  --sheet-line: rgba(238, 241, 246, 0.12);
+  --sheet-rule: rgba(238, 241, 246, 0.5);
+  --sheet-accent: #FFD454;
 }
 
 .sheet--paper .eyebrow {

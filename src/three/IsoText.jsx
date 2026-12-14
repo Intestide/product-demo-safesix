@@ -22,13 +22,13 @@ import { TYPE_FRAGMENT, TYPE_VERTEX } from '@/three/roomShaders'
  * so the right of the frame has two layers of motion rather than one.
  */
 
-const INK = '#17191d'
-const INK_DEEP = '#0b0d10'
+const INK = '#101C35'
+const INK_DEEP = '#0C1627'
 /** Grid: a lighter ink, not a highlight. */
-const LINE = '#2c3138'
+const LINE = '#2A3A58'
 /** The extruded wall of each letter, and the hair rim around it. */
-const SIDES = '#6f6a61'
-const RIM = '#a8a296'
+const SIDES = '#7A7266'
+const RIM = '#C4B9A4'
 
 /** Rim thickness, as a fraction of the cap height. */
 const RIM_SIZE = 0.010

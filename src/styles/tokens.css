@@ -2,24 +2,24 @@
   color-scheme: dark;
 
   /* Surfaces */
-  --bg: #06070a;
-  --bg-elevated: #0b0e13;
-  --bg-glass: rgba(11, 14, 19, 0.55);
+  --bg: #101C35;
+  --bg-elevated: #14223C;
+  --bg-glass: rgba(16, 28, 53, 0.62);
 
   /* Ink */
-  --fg: #f4f6f7;
-  --fg-muted: #8c949e;
-  --fg-dim: #78818c;
+  --fg: #EEF1F6;
+  --fg-muted: #93A2B8;
+  --fg-dim: #7E8CA2;
 
   /* Lines */
-  --line: rgba(255, 255, 255, 0.08);
-  --line-strong: rgba(255, 255, 255, 0.16);
+  --line: rgba(238, 241, 246, 0.10);
+  --line-strong: rgba(238, 241, 246, 0.20);
 
   /* Signal colours */
-  --accent: #c9f31d;
-  --accent-ink: #0a0c04;
-  --accent-soft: rgba(201, 243, 29, 0.12);
-  --alert: #ff3b30;
+  --accent: #FFD454;
+  --accent-ink: #101C35;
+  --accent-soft: rgba(255, 212, 84, 0.12);
+  --alert: #BC202A;
 
   /* Unthemed hero accents */
   --serif: 'Times New Roman', Times, serif;

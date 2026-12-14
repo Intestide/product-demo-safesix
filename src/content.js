@@ -1,13 +1,14 @@
 /**
  * Copy for the page.
  *
- * One place for every string a section draws. Written from the team's
- * consolidated deck (SafeSix_Conrad_Technology_and_AI.pptx) and the evidence
- * ledger in docs/CONTENT.md; the rules for what may be claimed are in
- * docs/PLAN.md §4.
+ * Written from the team's deck (SafeSix_Conrad_Technology_and_AI.pptx) and the
+ * evidence ledger in docs/CONTENT.md. Claim rules: docs/PLAN.md §4.
+ *
+ * The tone is the team talking about their own work: short sentences, plain
+ * words, no dashes, nothing said twice.
  *
  * Section 3's component records are not here — they come from the model pack,
- * in `src/lib/teardown.js`. What lives here is each section's own copy.
+ * in `src/lib/teardown.js`.
  */
 
 /** Section 2 — the room. */
@@ -21,14 +22,9 @@ export const roomCopy = {
     { text: 'KILLS', top: 0.185, size: 0.082 },
     { text: 'IN 8 SECONDS', top: 0.285, size: 0.029 },
   ],
-  /**
-   * The evidence plate: four figures, a race and the sources. `value` is a
-   * number so the DOM can count it; `decimals` is how many places that count
-   * keeps.
-   */
   evidence: {
     eyebrow: '01 / The evidence',
-    lede: 'A mask is an escape route only if it is on before the smoke arrives.',
+    lede: 'A mask only helps if it is on before the smoke gets there.',
     stats: [
       {
         id: 'unconscious',
@@ -36,15 +32,15 @@ export const roomCopy = {
         decimals: 0,
         unit: 's',
         label: 'to unconsciousness',
-        note: 'Smoke incapacitates in about eight seconds.',
+        note: 'Smoke knocks you out in about eight seconds.',
       },
       {
         id: 'don',
         value: 60,
         decimals: 0,
         unit: 's+',
-        label: 'to don a conventional hood',
-        note: 'The equipment most homes and schools stock.',
+        label: 'to pull on a normal escape hood',
+        note: 'The kind most homes and schools keep in a cupboard.',
       },
       {
         id: 'wangfuk',
@@ -52,15 +48,15 @@ export const roomCopy = {
         decimals: 0,
         unit: '',
         label: 'lives lost at Wang Fuk Court',
-        note: 'Tai Po, Hong Kong, 26 November 2025. Alarms off in 8 of 8 blocks; smoke in the stairs; exits blocked.',
+        note: 'Tai Po, Hong Kong, 26 November 2025. In all eight blocks the alarms stayed off, smoke came up the stairwells and debris blocked the exits.',
       },
       {
         id: 'survey',
         value: 52,
         decimals: 0,
         unit: '%',
-        label: 'had no fire equipment at home',
-        note: 'Our own questionnaire, local respondents.',
+        label: 'have no fire equipment at home',
+        note: 'No extinguisher, no mask, nothing. From the survey we ran ourselves.',
       },
     ],
     race: {
@@ -73,7 +69,7 @@ export const roomCopy = {
       ],
     },
     sources:
-      'Donning and unconsciousness: team figures. Wang Fuk Court: Hong Kong fire briefing, November 2025. Survey: team questionnaire.',
+      'Donning and unconsciousness: team figures. Wang Fuk Court: Hong Kong fire briefing, November 2025. Survey: our own questionnaire.',
   },
 }
 
@@ -81,7 +77,7 @@ export const roomCopy = {
 export const showcaseCopy = {
   eyebrow: '02 — Components',
   title: 'Components',
-  lead: 'Three systems, one six-second mask.',
+  lead: 'Three systems go into the six-second mask.',
   chapter: {
     index: '02',
     title: 'Components',
@@ -96,7 +92,7 @@ export const showcaseCopy = {
       parts: '12 parts — shell, front panel, support frame, seal, liner, gasket, controls, ear bands, handle',
       evidence: 'Shell and rigid parts: original BSS CAD · soft parts: silicone, illustrative form',
       body:
-        'The shell is the original BSS part; the face seal, breathing liner and inner gasket are silicone, so the mask sits against the face instead of clamping to it. Everything else serves the pull: the handle and its grip liner are the donning mechanism, one hand pulling the enclosure back over the head until the seal closes the airpath. That motion is where the six seconds come from. No heat, flame or protection rating is claimed for any of it.',
+        'The shell is the original BSS part. The face seal, breathing liner and inner gasket are silicone, so the mask rests against the face instead of clamping onto it. The handle and its grip are the whole donning mechanism: one hand pulls the enclosure back over the head until the seal closes. That single pull is where the six seconds come from. We claim no heat, flame or protection rating for any of it.',
     },
     filtration: {
       index: '02',
@@ -104,7 +100,7 @@ export const showcaseCopy = {
       parts: '16 parts — two removable cartridges, eight layers each',
       evidence: 'Housing, rim and grille: original BSS CAD · media layers: illustrative reconstruction',
       body:
-        'Two cartridges, each a stack of eight parts: perforated intake grille, nonwoven prefilter, activated-carbon media, backing scrim, rear retainer, seat gasket, rim and housing. The cartridge lifts out for replacement. Filtration performance and service life are not stated anywhere on this site — no qualified-lab data exists — so the stack is shown and nothing is claimed for what it removes.',
+        'Two cartridges, each a stack of eight parts: perforated intake grille, nonwoven prefilter, activated-carbon media, backing scrim, rear retainer, seat gasket, rim and housing. The cartridge lifts out when it needs replacing. We have no qualified-lab data on what the media removes or how long it lasts, so the site puts no number on it.',
     },
     electronics: {
       index: '03',
@@ -112,7 +108,7 @@ export const showcaseCopy = {
       parts: '15 parts — main board, radio, three sensors, power, charging, audio',
       evidence: 'ESP32 DevKitC reference: sourced CAD (CC0) · sensors: vendor-referenced · remainder: illustrative',
       body:
-        'An ESP32 DevKitC with a WROOM radio module, an ENS160 air-quality sensor, an AHT21 for temperature and humidity and a MAX30105 optical sensor, on a sensor daughterboard beside the power board and a 1,000 mAh pack that charges by coil. A headlamp and a laser locator sit on the front. The board timestamps readings and signs its messages, which is what the cloud receives.',
+        'An ESP32 DevKitC with a WROOM radio module, an ENS160 air-quality sensor, an AHT21 for temperature and humidity and a MAX30105 optical sensor. They sit on a sensor daughterboard next to the power board and a 1,000 mAh pack that charges by coil. A headlamp and a laser locator are on the front. The board timestamps every reading and signs it before sending, and that signed reading is what the cloud receives.',
     },
   },
 }
@@ -122,11 +118,11 @@ export const thresholdCopy = {
   eyebrow: '03 — Sensing',
   lines: ['It reads', 'the air', 'around you.'],
   lead:
-    'Two sensors: an ENS160 for gases, a MAX30105 for particles. Temperature and humidity compensate the gas reading.',
+    'An ENS160 reads the gases and a MAX30105 counts particles. Temperature and humidity keep the gas reading honest.',
   slots: [
     { id: 'ens160', label: 'ENS160', value: 'VOC', note: 'Rises above the room baseline' },
-    { id: 'max30105', label: 'MAX30105', value: '18-bit', note: 'Light scattered back by particles' },
-    { id: 'nist', label: 'NIST replay', value: '6 / 6', note: 'Fire trials crossed the threshold · 11 / 12 cooking trials stayed below' },
+    { id: 'max30105', label: 'MAX30105', value: '18-bit', note: 'Measures the light that particles scatter back' },
+    { id: 'nist', label: 'NIST replay', value: '6 / 6', note: 'Fire trials crossed the threshold. 11 of 12 cooking trials stayed below it.' },
   ],
 }
 
@@ -134,20 +130,20 @@ export const thresholdCopy = {
 export const cloudCopy = {
   eyebrow: '04 — The cloud',
   title: 'Firemask Cloud',
-  lead: 'One report, tied to a building, becomes a route out.',
+  lead: 'A reading comes in, the cloud finds where it is, and works out a way out.',
   steps: [
-    { n: '01', name: 'Report', text: 'The mask or a fixed collector sends device ID, time and sensor data.' },
-    { n: '02', name: 'Floor', text: 'Mask height and a reference reading narrow it down to a floor.' },
-    { n: '03', name: 'Building', text: 'Footprints, heights and floor plans give the building its context.' },
-    { n: '04', name: 'Route', text: 'Stairs, exits and closures become candidate paths. Hazards weight them.' },
-    { n: '05', name: 'Guide', text: 'The mask speaks the next instruction. Responders get the same record.' },
-    { n: '06', name: 'Review', text: 'Every drill updates the building record.' },
+    { n: '01', name: 'Report', text: 'The mask or a fixed collector sends its ID, the time and the sensor readings.' },
+    { n: '02', name: 'Floor', text: 'How high the mask is, plus a reference reading, narrows it to one floor.' },
+    { n: '03', name: 'Building', text: 'Footprints, heights and floor plans tell the cloud what the building looks like.' },
+    { n: '04', name: 'Route', text: 'Stairs, exits and closed doors become candidate paths. Smoke and heat decide which one still works.' },
+    { n: '05', name: 'Guide', text: 'The mask reads the next instruction out loud. Responders see the same record.' },
+    { n: '06', name: 'Review', text: 'Every drill feeds back into the building record.' },
   ],
   facts: [
-    { value: '1,525', label: 'building footprints mapped in Futian', note: 'Public footprints and heights, with floor-level venue plans' },
-    { value: '3F → 1F', label: 'a route recomputed as smoke spreads', note: 'Shenzhen Convention & Exhibition Center simulation: 3F west, out by Gate 7' },
+    { value: '1,525', label: 'building footprints mapped in Futian', note: 'Public footprints and heights, plus floor-level venue plans' },
+    { value: '3F → 1F', label: 'a route recomputed as smoke spreads', note: 'Simulated on the Shenzhen Convention & Exhibition Center: smoke on 3F west, out by Gate 7' },
   ],
-  quote: '“Walk 10 metres, then turn right. Take the east stairs down to Level 1.”',
+  quote: '"Walk 10 metres, then turn right. Take the east stairs down to Level 1."',
   quoteNote: 'Browser speech demo. Azure Neural TTS is planned for the mask.',
   floors: ['3F', '2F', '1F'],
   gate: 'Gate 7',
@@ -157,36 +153,36 @@ export const cloudCopy = {
 export const evidenceCopy = {
   eyebrow: '05 — Evidence',
   title: 'What we tested',
-  lead: 'Software results. They establish software behaviour, not sensing accuracy or protection.',
+  lead: 'These are software results. They say nothing yet about how the sensors behave in a real fire.',
   rows: [
-    { value: '514', unit: 'runs', label: 'software test runs', note: 'Team tally across development' },
-    { value: '124', unit: 'checks', label: 'passed in the five-mask suite', note: 'Smoke rerouting, voice cues and checkpoint arrival' },
-    { value: '210', unit: 'pairs', label: 'CAD part-pair checks, zero clashes', note: 'The 6S assembly' },
-    { value: '1,400', unit: 'floors', label: 'modelled storey estimates', note: 'For the cloud map; research output' },
+    { value: '514', unit: 'runs', label: 'software test runs', note: 'Counted across the whole build' },
+    { value: '124', unit: 'checks', label: 'passed by the five-mask suite', note: 'Rerouting around smoke, voice cues, reaching the checkpoint' },
+    { value: '210', unit: 'pairs', label: 'CAD part-pair checks, zero clashes', note: 'Every part in the 6S assembly against every other' },
+    { value: '1,400', unit: 'floors', label: 'modelled storey estimates', note: 'What the cloud map is built from' },
   ],
-  note: '49 passing tests from the offline telemetry simulator, v1.2.0, reviewed independently. Signed messages use HMAC; replay protection is restart-safe.',
+  note: 'The offline telemetry simulator (v1.2.0) passes 49 tests, reviewed independently. Messages are signed with HMAC, and replay protection survives a restart.',
 }
 
 /** Section 7 — the price. */
 export const priceCopy = {
   eyebrow: '06 — Price',
   title: '¥299',
-  lead: 'One mask, replaceable filters, rechargeable electronics — and the cloud service it funds.',
+  lead: 'One mask, filters you replace, electronics you recharge. Part of the price pays for the cloud service.',
   compare: [
     {
       name: 'Conventional hood',
       price: '¥67',
-      lines: ['About 3 years sealed shelf life', 'Replace the whole unit at expiry', 'No sensing, no route'],
+      lines: ['About three years in the sealed pack', 'At expiry you throw the whole thing away', 'No sensors, no route'],
     },
     {
       name: 'SafeSix 6S',
       price: '¥299',
-      lines: ['Target retail', '¥108.40 estimated build cost', '¥190.60 before tooling, certification, sales, warranty and cloud'],
+      lines: ['Target retail price', 'About ¥108.40 to build', 'Leaves ¥190.60 before tooling, certification, sales, warranty and the cloud'],
     },
   ],
   households: {
-    title: 'Households in China — 514.65 million',
-    note: 'Illustrative adoption, one mask per household',
+    title: 'Households in China: 514.65 million',
+    note: 'If one home in a thousand buys a mask. Illustrative only.',
     rows: [
       { share: '0.01%', masks: '51,465', value: '¥15.39M' },
       { share: '0.1%', masks: '514,650', value: '¥153.88M' },
@@ -194,10 +190,10 @@ export const priceCopy = {
     ],
   },
   buyers: [
-    { name: 'Schools', text: 'Staff stock and student drills' },
-    { name: 'Malls', text: 'Tenant drills and staff stock' },
-    { name: 'Convention centres', text: 'Steward coverage by hall' },
-    { name: 'Hospitals', text: 'Ward evacuation preparedness' },
+    { name: 'Schools', text: 'Masks for staff, and enough for a drill' },
+    { name: 'Malls', text: 'Staff cover and tenant drills' },
+    { name: 'Convention centres', text: 'Stewards on every hall' },
+    { name: 'Hospitals', text: 'Wards that have to empty fast' },
   ],
   flow: 'Choose quantities → buy masks → enrol the site → run a drill',
 }
@@ -214,10 +210,10 @@ export const teamCopy = {
     { name: 'Lancy Lai', role: 'CFO', area: 'Finance & pricing' },
   ],
   facts: [
-    { label: 'Filing', value: 'CNIPA 202522476454.2', note: 'Mask structure, 2025' },
+    { label: 'Filing', value: 'CNIPA 202522476454.2', note: 'Mask structure, filed 2025' },
     { label: 'Novelty search', value: 'No identical approach', note: 'Domestic search' },
     { label: 'Outreach', value: '80,000 students', note: 'Luohu District Maker Festival' },
   ],
-  next: 'Next milestone — supervised site pilots in Shenzhen.',
+  next: 'Next: supervised site pilots in Shenzhen.',
   sign: 'SafeSix · CONRAD CHALLENGE CHINA',
 }

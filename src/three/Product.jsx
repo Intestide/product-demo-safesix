@@ -77,7 +77,7 @@ export default function Product() {
   const local = useRef({ time: 0, lookYaw: -0.6, lookPitch: 0.08, scale: 1 })
 
   const [glowUniforms] = useState(() => ({
-    uColor: { value: new THREE.Color('#c9f31d') },
+    uColor: { value: new THREE.Color('#FFD454') },
     uIntensity: { value: 0.3 },
   }))
   const glowMaterial = useRef(null)

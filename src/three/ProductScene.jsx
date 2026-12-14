@@ -45,7 +45,7 @@ export default function ProductScene({ active = true }) {
         <pointLight
           position={[-3.8, -1.6, -3]}
           intensity={16}
-          color="#c9f31d"
+          color="#FFD454"
           distance={14}
         />
 

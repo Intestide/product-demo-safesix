@@ -46,7 +46,7 @@ export default function RoomScene({ reducedMotion = false, active = false }) {
       >
         {/* Opaque clear, same value as the grid's base, so the canvas edge can
             never show the stage underneath. */}
-        <color attach="background" args={['#f8f6f1']} />
+        <color attach="background" args={['#FFFDF8']} />
         <Room reducedMotion={reducedMotion} />
 
         {/* Bloom is what makes the fire read as *fire*: the flames and the

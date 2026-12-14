@@ -164,8 +164,8 @@ function Chamber({ active }) {
       uAlign: { value: 0 },
       uGather: { value: 0 },
       uSize: { value: 0.95 },
-      uCool: { value: new THREE.Color('#8e979f') },
-      uHot: { value: new THREE.Color('#e9fbab') },
+      uCool: { value: new THREE.Color('#93A2B8') },
+      uHot: { value: new THREE.Color('#FFE9A6') },
     }),
     [],
   )
@@ -174,7 +174,7 @@ function Chamber({ active }) {
     () => ({
       uGather: { value: 0 },
       uTime: { value: 0 },
-      uInk: { value: new THREE.Color('#c9f31d') },
+      uInk: { value: new THREE.Color('#FFD454') },
     }),
     [],
   )

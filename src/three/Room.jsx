@@ -139,10 +139,10 @@ export default function Room({ reducedMotion = false }) {
         axis="xz"
         spacing={0.5}
         fade={[7, 20]}
-        base="#f8f6f1"
-        haze="#efece4"
-        line="#ded9ce"
-        lineMajor="#cdc7b8"
+        base="#FFFDF8"
+        haze="#F7F1E6"
+        line="#E7DFD0"
+        lineMajor="#D8CFBC"
         fire={fire}
       />
 
@@ -154,10 +154,10 @@ export default function Room({ reducedMotion = false }) {
         spacing={0.5}
         fade={[7, 24]}
         strength={1}
-        base="#f8f6f1"
-        haze="#efebe2"
-        line="#e2ddd1"
-        lineMajor="#d2ccbd"
+        base="#FFFDF8"
+        haze="#F7F2E9"
+        line="#E9E2D6"
+        lineMajor="#DAD1C0"
         fire={fire}
       />
 

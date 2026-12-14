@@ -51,7 +51,7 @@ export const STUDIO = {
   'Red molded polymer': { color: '#313a46', metalness: 0.3, roughness: 0.48 },
   'Oxide red grille': { color: '#191f27', metalness: 0.34, roughness: 0.46 },
 
-  'Dark graphite faceplate': { color: '#14161a', metalness: 0.3, roughness: 0.5 },
+  'Dark graphite faceplate': { color: '#101C35', metalness: 0.3, roughness: 0.5 },
   'Matte graphite': { color: '#232a33', metalness: 0.28, roughness: 0.52 },
   'Smoked graphite inserts': { color: '#1a2028', metalness: 0.3, roughness: 0.5 },
 
@@ -72,7 +72,7 @@ export const STUDIO = {
 
   'Pale backing scrim': { color: '#d9d4c8', metalness: 0.02, roughness: 0.95 },
   'Nonwoven prefilter | illustrative fiber': { color: '#e9e5dc', metalness: 0, roughness: 1 },
-  'Activated-carbon fiber | illustrative weave': { color: '#0b0d10', metalness: 0.05, roughness: 0.96 },
+  'Activated-carbon fiber | illustrative weave': { color: '#0C1627', metalness: 0.05, roughness: 0.96 },
 
   'Tinted protective lens': { color: '#0d1116', metalness: 0.3, roughness: 0.12 },
   'Cool optical face': { color: '#dfe4ff', metalness: 0.3, roughness: 0.1 },
@@ -81,7 +81,7 @@ export const STUDIO = {
 }
 
 export const PART_OVERRIDE = {
-  'warning-led': { color: '#c9f31d', metalness: 0.1, roughness: 0.35 },
+  'warning-led': { color: '#FFD454', metalness: 0.1, roughness: 0.35 },
 }
 
 /** The pack ships accessories with the mask; they belong in their own section. */
@@ -191,7 +191,7 @@ const yawQuat = new THREE.Quaternion()
  *  its back faces, pushed out along its own normals in view space — so it is a
  *  line of constant weight around the silhouette, not a coat of paint over the
  *  material. Full-weight accent, because this is the one live object. */
-const OUTLINE_COLOR = '#c9f31d'
+const OUTLINE_COLOR = '#FFD454'
 const OUTLINE_WIDTH = 0.003
 
 const OUTLINE_VERTEX = /* glsl */ `

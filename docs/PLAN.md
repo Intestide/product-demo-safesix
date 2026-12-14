@@ -57,6 +57,16 @@ that leaves 3F west by the east stairs and reaches Gate 7; one spoken line.
 The site is a single document ("The Evidence Sheet") read in daylight and at
 night. Every section uses the same atoms; each section owns one instrument.
 
+**Palette — the team's deck** (taken from `SafeSix_Conrad_Technology_and_AI.pptx`,
+not invented):
+
+- navy `#101C35` (night ground), panel `#14223C`, haze `#182A47`
+- cream `#FFFDF8` (paper ground), mist `#EEF1F6` (ink on navy)
+- red `#BC202A` — the signal on paper: route, active step, rules, labels
+- yellow `#FFD454` — the signal on navy: highlight outline, roles, active marks
+
+No green, no lime, nothing outside this set except the fire itself.
+
 **Atoms, used everywhere**
 
 - **Grid** — one 12-column page, gutter `clamp(1.25rem, 4vw, 4rem)`, max 1600px.
@@ -66,8 +76,8 @@ night. Every section uses the same atoms; each section owns one instrument.
   Never a card, never a box; a hairline above is the only frame.
 - **Rules** — 1px hairlines only: `rgba(20,22,26,.12)` on paper,
   `rgba(255,255,255,.10)` on night.
-- **One accent** — lime `#c9f31d`, only for the live thing: the hovered system,
-  the active step, the one number that matters.
+- **One accent per ground** — red on cream, yellow on navy — only for the live
+  thing: the hovered system, the active step, the one number that matters.
 - **Type** — Space Grotesk display, Inter body, JetBrains Mono for labels and
   sources. Three faces, no more.
 - **Motion** — one scroll ramp per section, Perlin smootherstep, pure function of

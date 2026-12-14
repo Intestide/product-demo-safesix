@@ -25,10 +25,10 @@ export default function GridPlane({
   spacing = 0.5,
   fade = [6, 16],
   strength = 1,
-  base = '#f4f4f1',
+  base = '#FFFDF8',
   haze = null,
-  line = '#cdcdc7',
-  lineMajor = '#b2b2aa',
+  line = '#E0D9CB',
+  lineMajor = '#C9C1B0',
   fire = null,
   /* A shared `{ value }` the owner writes each frame: 0 hides the plane, 1
      draws it opaque. Section 3 uses it to fade the ink up out of its sheet. */
@@ -37,10 +37,13 @@ export default function GridPlane({
   const material = useRef(null)
   const uniforms = useMemo(
     () => ({
-      uBase: { value: new THREE.Color(base) },
-      uHaze: { value: new THREE.Color(haze ?? base) },
-      uLine: { value: new THREE.Color(line) },
-      uLineMajor: { value: new THREE.Color(lineMajor) },
+      /* The fragment shader writes its colour straight out, with no output
+         pass, so the hex has to go up as sRGB rather than linear — otherwise
+         a #101C35 ground renders as near-black. */
+      uBase: { value: new THREE.Color(base).convertLinearToSRGB() },
+      uHaze: { value: new THREE.Color(haze ?? base).convertLinearToSRGB() },
+      uLine: { value: new THREE.Color(line).convertLinearToSRGB() },
+      uLineMajor: { value: new THREE.Color(lineMajor).convertLinearToSRGB() },
       uSpacing: { value: spacing },
       uFade: { value: new THREE.Vector2(fade[0], fade[1]) },
       uStrength: { value: strength },

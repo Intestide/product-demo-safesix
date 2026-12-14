@@ -144,7 +144,7 @@ export default function ShowcaseScene({ active = false }) {
         {/* Fill — cold, low left, so the shadow side keeps its form. */}
         <directionalLight position={[-5, -1.5, 3.5]} intensity={0.75} color="#9fb4d8" />
         {/* Rim — the accent, from behind, so the shell separates from the ink. */}
-        <pointLight position={[-2.6, 1.6, -2.4]} intensity={14} distance={12} color="#c9f31d" />
+        <pointLight position={[-2.6, 1.6, -2.4]} intensity={14} distance={12} color="#FFD454" />
 
         <Ink />
 
@@ -157,10 +157,10 @@ export default function ShowcaseScene({ active = false }) {
           axis="xz"
           spacing={0.5}
           fade={[6, 16]}
-          base="#0b0e12"
-          haze="#161d26"
-          line="#242e3a"
-          lineMajor="#3a4a5e"
+          base="#101C35"
+          haze="#182A47"
+          line="#2B3C58"
+          lineMajor="#465B7C"
           strength={1}
           dim={ink}
         />
@@ -171,10 +171,10 @@ export default function ShowcaseScene({ active = false }) {
           axis="xy"
           spacing={0.5}
           fade={[6, 18]}
-          base="#0a0c10"
-          haze="#11161d"
-          line="#1a2029"
-          lineMajor="#252e39"
+          base="#101C35"
+          haze="#182A47"
+          line="#2B3C58"
+          lineMajor="#3E5170"
           strength={1}
           dim={ink}
         />
